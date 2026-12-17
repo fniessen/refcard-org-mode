@@ -10,7 +10,7 @@
 #+HTML_LINK_HOME: http://www.google.com
 #+HTML_LINK_UP: http://www.bing.com
 
-#+SETUPFILE: ~/org/theme-readtheorg.setup
+#+SETUPFILE: ~/org/setup/html-theme-readtheorg.setup
 
 #+PROPERTY:  header-args :eval yes :exports both :results replace
 
@@ -687,7 +687,7 @@ XXX Available HTML image tags include ...
 | ~:title~       | User defined text           |
 
 #+begin_src org
-#+ATTR_LaTeX: :width 0.25\linewidth
+#+ATTR_LATEX: :width 0.25\linewidth
 [[file:images/org-mode-unicorn.png]]
 #+end_src
 
@@ -919,7 +919,7 @@ aligned to the right!
 * Sidebar
 
 #+begin_src org
-Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
 tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
 quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
 consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
@@ -1441,9 +1441,9 @@ Don't edit the exported HTML file!
 
 You can also use raw LaTeX. XXX
 
-#+LaTeX_BEGIN: \begin{verbatim}
+#+LATEX_BEGIN: \begin{verbatim}
 Text can be preformatted (in a fixed-width font).
-#+LaTeX_END: \end{verbatim}
+#+LATEX_END: \end{verbatim}
 
 * Footnotes 
 
@@ -1703,7 +1703,7 @@ this program. If not, see http://www.gnu.org/licenses/.
 
 [fn:myfootnote] Extensively used in large documents.
 
-[fn:2] Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
+[fn:2] Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
 eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
 veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
 commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit
