@@ -1,0 +1,3643 @@
+# Hey Emacs, this is a -*- org -*- file ...
+#+TITLE:     Org for Dummies
+#+AUTHOR:    Fabrice Niessen
+#+EMAIL:     (concat "fni" at-sign "pirilampo.be")
+#+DESCRIPTION:
+#+KEYWORDS:
+#+LANGUAGE:  en
+#+OPTIONS:   H:3 num:t toc:t \n:nil @:t ::t |:t ^:{} -:t f:t *:t <:t
+
+#+FILETAGS: :org:
+#+CATEGORY: Dummies
+#+PROPERTY: eval no
+
+Org mode can seem a little rough around the edges. However, with a bit of
+configuration work, it does perform its advertised function very well.
+
+* Structure of an Org file
+
+** From Online demo at FengOffice
+
+Clients & Projects:
+
+1. Active Clients
+2. Leads & Prospects
+3. Inactive Clients
+
+Workspaces:
+
+1. General Organization
+   1. Welcome to the Agency
+   2. Company Policies
+   3. Interesting Articles
+   4. Team
+2. Products & Services
+3. Customer Success
+   1. Support
+   2. FAQs
+   3. Metrics
+4. Sales & Marketing
+   1. Welcome to Sales & Marketing
+5. Systems D+I
+   1. Website Development
+   2. Infrastructure
+6. Administration
+   1. Incomes
+   2. Payments
+   3. Taxes
+   4. Human Resources
+      1. CVs
+      2. Vacations
+      3. Headhunting
+7. Board of Directors
+
+** Define yourself with areas
+
+Projects and to-dos that support an ongoing ambition belong together in an *Area
+of Responsibility*.
+
+There's an area for every hat you wear. Stay in touch with the people you care
+about by creating a *Family & Friends* area. Remember to keep an eye on your
+savings for the future with a *Money* area. Encourage yourself to care for your
+body and mind by maintaining a *Health* area. Tame a busy class schedule with
+a *School* area. Work toward new professional heights with a *Career* area. When you
+only want to see related projects and to-dos, your areas are a great place to
+narrow your focus.
+
+* Map for learning Org mode for Emacs
+
+https://www.flickr.com/photos/sachac/11828631974/
+
+** Themes
+
+*** Time Tracking, Invoicing, and Accounting
+
+*** Reporting, Charts, Planning
+
+*** File Backup & Synchronization
+
+* Documentation
+
+- [[http://mmmyddd.freeshell.net/wiki/emacs/org-mode.html][TODO, Tag and Properties]]
+
+- Explain features: see http://www.notecasepro.com/features.php
+
+** Another Org for dummies
+
+Something you may find useful:
+
+https://github.com/vikasrawal/orgpaper/blob/master/orgpapers.org
+
+In particular:
+
+- Tabulary for tables (l, L, r, R, c, C, J)
+- Bibliography (LaTeX + HTML + Doc/ODT)
+- Garamond font
+
+* Conventions for TODO keywords, tags and properties
+
+"User-defined properties are capitalized", see
+http://orgmode.org/manual/Conventions.html
+
+Although for user-defined properties and at least for my private Org
+files I don't follow this convention and prefer all lower case. It
+helps me e. g. when sorting properties with locale C: Built-in
+properties first, User-defined last.
+
+* Why using Org?
+
+Quoting the author:
+
+  "I am not a huge fan of Markdown; in my experience its not-quite-HTML
+  syntax requires just as much mental effort as HTML, but subsequently
+  requires you to process your output before reading it."
+
+Precisely where Org has a point: ~0 markup, ~0 mental effort.
+
+** Pourquoi Org plutôt qu'un Wiki ?
+
+- On publie un changement quand on décide qu'il est prêt
+- Version offline
+- Diffable
+- Style CSS HTML sur mesure
+- Export vers PDF
+
+** Used in GitHub...
+
+** Re: Stage, 10-ième ? (from Denis Bitouzé)                              :mail:
+[2011-06-09 Thu 20:51]
+
+#+begin_verse
+>> J'ai déjà survolé la page de cet outil qui semble en effet très
+>> intéressant, mais dont j'ai eu l'impression qu'il aurait du mal à
+>> m'épargner une saisie LaTeX pour mes documents courants (maths et cours
+>> LaTeX). Mais peut-être devrais-je approfondir...
+>
+> Je le pense sincèrement. J'essaie de convertir tous mes documents
+> entièrement en Org, même ce qui contient du TikZ ou des définitions
+> LaTeX privées.
+>
+> Même si cela peut, dans des cas comme le tien, ressembler à "beaucoup
+> de LaTeX avec un peu de syntaxe Org autour", y'aurait quand même
+> plein d'avantages à le faire IMHO :
+
+Miam !
+
+> - possibilité d'exports sélectifs (généralisation, si je comprends
+> bien, du package "comment" en LaTeX).
+
+Ah oui, bien.
+
+>   -> avoir ton cours, et les slides dans un seul document, et générer
+> l'un ou l'autre, au choix
+
+Ça, je le fais déjà, rien qu'en changeant une option dans le chargement
+de la classe Beamer...
+
+>   -> avoir les questions d'examen, et les réponses, et générer tout
+> ou partie, voire que certaines questions (et avoir un document qui
+> soit une libraire de toutes les questions posées depuis que tu donnes
+> cours, par exemple)
+
+Intéressant. Ça existe déjà sous LaTeX mais c'est peut-être plus
+pratique avec Org...
+
+> - possibilité de définir des blocks de code ou des tables
+> réutilisables un peu partout,
+
+Si je comprends bien, ça, c'est faisable avec des \input de
+fichiers .tex, n'est-ce pas ?
+
+> via des références (éventuellement, références que à certaines
+> lignes, colonnes ou cellules !).
+
+Intéressant. C'est peut-être ce que fait le package collcell, mais avec
+Excel seulement je crois... Et ça doit être plus souple, j'imagine.
+
+>   -> faire une doc pour le calcul des impôts (c'est ce que je fais
+> chaque année)
+
+Pour cela déjà, il y a xlop, ou fp, ou lualatex... :)
+
+>   -> utiliser la même définition d'un tableau dans une thèse et dans
+> les slides de la défense
+
+Avec \input, ça ne marche pas ?
+
+> - pouvoir éditer des tableaux vraiment facilement, en laissant à Org
+> le soin de calculer certains résultats (à la Excel, aussi puissant !)
+
+Coule ! Il y a bien le package spreadtable mais c'est très lourd...
+
+> - possibilité d'avoir des vues synthétiques sous forme de sparse trees
+
+???
+
+> - etc.
+>
+> Tout cela est plus ou moins réalisable en LaTeX aussi, mais parfois
+> en faisant d'énormes contorsions acrobatiques.
+
+Tout à fait d'accord...
+
+> En Org, ces exemples deviennent vraiment triviaux. Et vu que,
+> en-dessous, c'est du LaTeX, tu ne perds jamais rien de ce que LaTeX a
+> à offrir.
+
+Tout cela est très alléchant ! :)
+
+> Le cas des tableaux, par exemple, est le plus hurlant...
+>
+> Même toi, à la limite (si tu ne voulais jamais faire de Org), tu
+> aurais intérêt à bénéficier des "radio tables" : éditer avec Org tes
+> tables dans une partie "comment", et faire générer à Org le code
+> LaTeX correspondant, à insérer au bon endroit.
+>
+> Voir http://www.youtube.com/watch?v=EQAd41VAXWo, illustré pour le
+> backend HTML. C'est tout simplement époustouflant. C'est aussi facile
+> pour LaTeX.
+
+Wow ! Bon, dès que j'ai 5 minutes, je m'y mets ! :)
+
+> > Toi, je sens que tu deviens mûr pour animer un atelier du niveau
+> > avancé ! ;) Ça te dirait, pour une autre année ?
+>
+> J'en serai à la fois extrêmement honoré et ravi. Toutefois, cela ne
+> pourrait porter, à mon avis, que sur ce sujet : "faire du LaTeX via
+> Org" (à renommer).
+
+On peut tout à fait imaginer un atelier portant sur des outils
+périphériques de LaTeX. Il y a par exemple cette année un stagiaire qui
+a demandé à apprendre l'usage d'emacs pour une utilisation notamment
+avec LaTeX...
+
+> Là, j'estime avoir un niveau adéquat à la tâche.
+
+Je pense aussi.
+
+> En LaTeX pur, je ne suis qu'un "power user" (et encore !) qui ne sait
+> qu'utiliser les packages des autres.
+
+Bah, moi, guère plus...
+
+> Si ce sujet s'insérait dans la ligne des sujets intéressants à
+> aborder dans ton stage, comptes sur moi pour animer quelque chose.
+
+Eh bien, merci ! Ce n'est pas tombé dans l'oreille d'un sourd.
+
+> Tu verrais alors mes slides LaTeX produits à partir de Org-Beamer...
+> et éventuellement du code "literate programmé" via Org-Babel... Tout
+> cela utilisant le back-end LaTeX, produisant un beau PDF, et
+> permettant même, dans le cas du code source, d'avoir une édition sous
+> Emacs avec le highlighting des bouts de code dans leur langage (du
+> "multi-major-mode", quoi).
+
+Plein de bonnes choses pour les geeks :)
+
+> Si cela te titille, je veux bien t'envoyer des exemples de vrais
+> documents que je génère,
+
+Volontiers !
+
+> à condition de ne pas les diffuser car pas vraiment publics. Ou je
+> peux te faire des ECM pour certains points particuliers.
+
+Bien entendu, je ne les diffuserai pas mais le mieux est peut-être de
+n'envoyer que des documents non sensibles...
+
+> Je meurs d'envie de venir mercredi prochain. Surtout qu'il y a
+> toujours des sujets qui m'attirent (comme Asymptote de Christophe
+> Caignaert, pour ne citer que celui-là), mais je ne suis pas sûr de
+> pouvoir me libérer, à cause du boulot et du privé (en train de
+> rénover une maison, saignées électriques impérativement à terminer
+> dans les 10 jours, avant l'arrivée du plafonneur).
+
+Je vois le genre : tu installes une centrale électrique dans ta maison
+pour pouvoir faire fonctionner Org sous Emacs sans couper l'électricité
+à toute la Belgique ;)
+#+end_verse
+
+From [[gnus:nnimap%2Bmc:INBOX.friends#20110609205154.7603b8cc@drums][Email from Denis Bitouzé: Re: Stage, 10-ième ?]]
+
+** Explain Org vs LaTeX
+[2011-08-18 Thu]
+
+Do you know how many hours of my life could have been saved by having a good
+ASCII table/bullet-list editor? org-mode lines everything up and keeps it all
+nice and neat for you.
+
+You can also make plaintext check boxes and check/uncheck them. And you can
+insert hyperlinks and footnotes, and click them to open web pages or jump back
+and forth between footnote and reference.
+
+From [[http://briancarper.net/blog/577/org-mode-is-awesome][briancarper.net (λ) - org-mode is awesome]]
+
+* Navigation
+
+Org provides `org-next-link' (which is bound to ~C-c C-x C-n~).
+
+* Document structure
+
+Nicolas Goaziou's draft Org syntax document:
+http://orgmode.org/worg/dev/org-syntax.html
+
+Vocabulary:
+- entry / section = headline + contents
+- (ordinary) headline
+- TODO entry = headline with a TODO keyword? = task? (or project?)
+
+Each section can contain paragraphs, code snippets, etc.
+
+** Headlines
+
+You can directly open or close the outline to _any_ desired level "N" with ~C-N
+S-TAB~. I find that feature to be incredibly handy.
+
+#+begin_src org
+,* Ceci est un titre de section assez long
+  :PROPERTIES:
+  :ALT_TITLE: Ceci est un titre court
+  :END:
+#+end_src
+
+Spaces are not allowed in tags, see the manual: "Tags are normal words
+containing letters, numbers, '_', and '@'."
+
+You can use ~C-u C-u M-RET~ or ~C-u C-u S-M-RET~ to insert the subtree at the end
+of the parent subtree.
+
+> ****** foo
+> ******* TODO 1
+> ******* TODO 2
+> ******* TODO 3
+>
+> If I stand on "foo" and hit a key combination, I want to insert a new
+> TODO at the bottom of the current node, so that it becomes "TODO 4"
+
+When point is on foo, ~C-c C-_ C-u C-u S-M-RET~ will do it. Otherwise, you can
+check ~org-insert-heading-hook~.
+
+> - M-RET inserts a new item in the list
+> - C-RET inserts a new headline... but after the Lorem paragraph.
+
+One used to be able to type "C-u M-RET" and get a headline in the middle of the
+list, but this was changed in 6c9b3ad.
+
+> I'm looking for a way to copy only the headlines and sub-headlines, etc., in
+> org-mode, without any of the text that had been folded into them.
+> Thus:
+
+See `org-copy-visible'.
+
+** Plain lists
+
+1. Mark the region (all the things you want to be list items), and then
+2. use "C-c -" repeatedly to actually make them list items.
+3. Hit that again a few times to cycle through ordered/unordered, etc.
+4. ~C-u C-c C-c~ to *add the checkboxes*.
+
+If we must, we can have something like the ~[@N]~ to enforce a particular bullet
+style.
+
+When you want to sort a list, point should be on one of its items when calling
+the command ~C-c ^~ (~org-sort~).
+
+The very first character in a list targets the whole list. This allows, for
+example, to move the whole list instead of an item (see `org-element-at-point'
+docstring for more information):
+
+ ^- foo (^ = position of cursor)
+ - bar
+ - baz
+
+** Enumerated lists
+
+1. Something
+6. [@6] by 2030 reduce by 50% global food waste at retail and consumer level
+
+** Statistics cookies
+
+You can use statistics cookies for TODO states on the parent headline.
+
+*** Parent [1/3]
+
+**** TODO Section 1
+
+**** WInP Section 2
+
+**** DONE Section 3
+
+** Drawers
+
+Property drawers (~PROPERTIES~) are very different from regular drawers.
+
+Drawers can contain *any structure* but drawers and headlines. They are not
+exported by default.
+
+For the purpose of drawer-style visibility behavior, you can also "misuse" the
+ARCHIVE tag.
+
+*NEW* -- A properties drawer needs to be the second element in the entry, planning
+info being the first, or the first one if there is no planning info.  Otherwise,
+if the properties drawer is no longer correctly located in your entry, it
+becomes a regular drawer named "PROPERTIES".  Long story short: if you remove
+"SCHEDULED:", also move the timestamp /after/ the drawer.
+
+And Org syntax is much less tolerant wrt property drawers now: they can only
+contain node properties (no fake property name, that is without the double ":",
+for example).
+
+*** Export exam without solutions
+
+> So then, I only need to modify the EXCLUDE_TAGS to generate a document
+> with or without solution.
+
+I would use drawers for this, but there are probably other ways:
+
+  #+options: d:(not "SOLUTION")
+
+  :QUESTION:
+  #+begin_src emacs-lisp
+  (+ 1 1)
+  #+end_src
+  :END:
+
+  :SOLUTION:
+  #+begin_src emacs-lisp
+  10
+  #+end_src
+  :END:
+
+where "d:t" would give you the full output.
+
+** Properties
+
+You can use C-c C-x P (with a capital 'p') to enter both the property name and
+value in a free text prompt (no completion). In your case, you'd enter "TO: "
+followed by your desired value.
+
+You cannot have duplicate property names in the same property drawer. But you
+can append values to a property with ~:NAME+:~ syntax
+(e.g. ~:EXPORT_LATEX_HEADER+:~). You can also try to make everything fit in
+a single line.
+
+** Footnotes
+
+> I prefer converting [fn:N] references to [fn::FOOTNOTE] (see my other
+> email).  Any obvious downsides?
+
+Yes: inline and regular footnotes are not equivalent. For example,
+a regular footnote can contain a table, a plain list... So this is not
+an option here.
+
+>     * Footnotes
+>       [fn:1] To make the world a better place, one should use Emacs. (definition)
+
+[fn:1] needs to be at column 0 for a definition.
+
+** Include
+
+> Is there an easy way of opening all INCLUDEd files in an org document,
+> i.e. a single command or an easy way of doing it via some elisp code?
+
+C-c ' and C-c & to return.
+It even works on this link:
+
+   #+INCLUDE: "/tmp/t1.org::*foo"
+
+   #+INCLUDE: "file.org::*Contents" :only-contents t
+
+For how to do it lisp look at how `org-edit-special', namely the keyword
+part.
+
+I'm just curious if the #+INCLUDE statement is supposed to work with
+complete org documents full of global options or if it is intended to
+work only with slave documents (as in the LaTeX case) without any kind
+of preamble.
+
+Maybe it would be a helful extension to give #+INCLUDE an option to
+just *ignore global settings*?
+
+You can *skip the first lines of an INCLUDEd file with :line parameter*.
+You can also only include a section.  See manual for details.
+
+The correct version is
+
+   #+INCLUDE: "a.org" :lines "3-"
+
+so the quotations marks around the parameter are mandatory and not optional.
+
+** SETUPFILE
+
+The advantage of SETUPFILE is that it works even outside of export.
+
+INCLUDE are expanded only during export. SETUPFILE are read whenever you
+open a document or use C-c C-c on a keyword.
+
+SETUPFILΕ behaves as if all the "#+" lines of the pointed file were in
+the current file.
+
+INCLUDE behaves as if all the lines of the pointed file were in the
+current file during export.
+
+* Hyperlinks
+
+New command `org-insert-last-stored-link' bound to `C-c M-l'.
+
+You can use `C-2 C-c M-l' to insert the last two links.
+
+So the set of commands around inserting links would be:
+
+  C-c l       => store link (the suggested user binding)
+C-c C-l       => insert a link
+C-c C-M-l     => insert all links as a list
+C-u C-c C-M-l => insert all links as a list and keep them
+C-1 C-c C-M-l => insert the last stored link
+      C-c M-l => short for the previous keybinding
+
+I also find myself in this workflow:
+
+1. collect various links through a session
+2. store the last one for a new task
+3. dump all links into some "read later" heading
+
+so I think this feature deserves to be in core.
+
+** Internal links
+
+You refer to these labels when you create an internal link:
+
+- fuzzy,
+- by custom-id, or
+- by id
+
+to the headline.
+
+C-c l
+C-u C-c C-l
+
+Whenever one follows an Org link of the form file:NAME::LINENO, the found line
+is "org-revealed" automatically.
+
+The following document:
+1. <<first>>Something
+2. See item [[first]]
+3. Something else
+
+Will export as:
+1. Something
+2. See item 1
+3. Something else
+
+** Target <<target-in-headline>>
+
+~<<target>>~ may belong to a headline.
+
+Then, here's a ref to the bookmark at [[target-in-headline][the target in the headline]].
+
+1. one item
+2. <<target-in-list>>another item
+
+Here we refer to item [[target-in-list]].
+
+For more information, see ~(info "(org) Internal links")~.
+
+** Define anchors in code file, and link from the Org file
+
+You can define anchors in your source file (i.e. words which will not be
+present anywhere else in your file):
+
+#+begin_src emacs-lisp
+;; <<foo>>
+(defun foo ())
+
+;; <<bar>>
+(defun bar ())
+#+end_src
+
+and link to them in the org-file:
+
+#+begin_src org
+- [[file:source.el::<<foo>>][foo]]
+- [[file:source.el::<<bar>>][bar]]
+#+end_src
+
+This type of "text search" link is only officially documented for org-files,
+but I suspect it works for every text-based file.
+
+** Custom ID
+    :PROPERTIES:
+    :CUSTOM_ID: id-of-headline
+    :END:
+
+Here, I've to write [[#id-of-headline][Description]] (# with the name of the anchor).
+
+** Ref
+
+#+name: mutation-ops
+[[file:mut-ops.svg]]
+
+Figure [[mutation-ops]] shows ...
+
+** Shell script link
+
+Org mode will execute the command in a shell link.
+
+[[shell:ls -alFG]]
+
+[[shell:ls%20~][See all my files]].
+
+If you use ~C-c C-l~ to insert links, org-mode will auto-escape spaces and other
+things for you.
+
+** Recipe to reproduce a problem
+
+#+begin_verse
+The following instructions should allow you to reproduce the issue:
+
+Run this:
+#+begin_src shell
+wget http://www.lisperati.com/lisplogo_warning_256.png -O lisp_warning.png
+#+end_src
+
+Then:
+[[elisp:(setq org-image-actual-width '(1200))]]
+[[elisp:(org-toggle-inline-images)]]
+
+#+ATTR_ORG: :width 256
+[[file:./lisp_warning.png]]
+#+end_verse
+
+Those links could be used in any Org file to propose the resizing between
+different known values, such as:
+
+: Width: 256 640 1024
+
+(with 3 different links)...
+
+** Emacs Lisp links
+
+This file was exported on [[elisp:(format-time-string "%Y-%m-%d at %H:%M")]].
+
+The answer to 2 + 3 is [[elisp:(+ 2 3)]].
+
+You could also try [[elisp:(org-babel-load-file "org-ref.org")]].
+
+** References
+
+~\ref{}~ is LaTeX syntax. Try ~[[tbl:repositories]]~ instead.
+
+** Q&A
+
+> Given a Document:
+>
+> [[Section 1]]
+>
+> Bla, bla
+>
+> [[Section 2]]
+>
+> The blah blah is [[Section1][covered well above]], so let me just say:
+> [[Section 1]]!
+>
+> I get:
+>
+> The blah blah is \hyperref[Section 1]{covered well above}, so let me
+> just say: \ref{Section 1}
+>
+> Is there a any way (without just always writing [[Section 1][Section
+> 1]]) to always get the former behaviour, but just repeating the Title
+> itself if no explicit link text was provided? That is:
+>
+> The blah blah is \hyperref[Section 1]{covered well above}, so let me
+> just say: \hyperref[Section 1]{Section 1}
+
+Not out of the box: this is a feature. Though, you can write a macro for
+that:
+
+  #+MACRO: sec [[$1][$1]]
+
+and, instead of writing
+
+  [[Section 1]]
+
+you will use
+
+  {{{sec(Section 1)}}}
+
+Obviously, it only works if the value is exactly the same if both
+arguments.
+
+** Images
+
+It is possible to follow references to images (for example) as here: get to
+the figure via ~C-c C-o~ on the reference.
+
+What we want is illustrated by figure [[fig:WhatWeWant]]
+
+#+caption[What we want in TOC]: What we want under the figure.
+#+name: fig:WhatWeWant
+[[foo.png]]
+
+I worked out how to wrap an image in a figure environment without a caption.
+The final solution
+
+#+ATTR_LATEX: :float t
+
+was trivial, but the manual wasn't too helpful on this particular subject.
+
+According to the manual, the first described value for :float is:
+
+     − 't': if you want to use the standard 'figure' environment.  It is
+       used by default if you provide a caption to the image.
+
+> "You can also ask Org to export an image as a float without specifying a
+> caption by setting the :float attribute *to figure*."
+
+That's not quite true. It can be anything but nil, depending on what you
+want (e.g., :float wrap).
+
+** Link abbreviation
+
+> What happens is that in project.org <http://project.org> I end up specifying
+> a lot of links all starting with ~/working/project/. This is useful as I can
+> directly jump from "organization" to "action", or just to switch in a
+> quicker way across project files.
+>
+> I know there is an header arg (i.e. dir) for the path of code execution, but
+> I am not aware of anything similar for link referencing.
+
+Look at Section 4.6 Link Abbreviations in the manual.  What you would want
+to do is having
+
+#+LINK: wp ~/working/project
+
+in your header, than you can reference it as [[wp:your-project.org]] instead
+of [[~/working/project/your-project.org]].
+
+** Radio targets
+
+Org can automatically turn any occurrences of certain target names in normal
+text into a link.  So without explicitly creating a link, the text connects to
+the target radioing its position.  Radio targets are enclosed by triple angular
+brackets.  For example, a target '<<<My Target>>>' causes each occurrence of 'my
+target' in normal text to become activated as a link.  The Org file is scanned
+automatically for radio targets only when the file is first loaded into Emacs.
+To update the target list during editing, press 'C-c C-c' with the cursor on or
+at a target.
+
+* Tables
+
+- ~C-c <space>~ ::
+     Delete the contents of a table cell.
+
+These are now valid:
+
+  #+attr_latex: :font \footnotesize :align |l|c|c|
+
+Pour le look (format) des factures (dblock avec les prestations), voir les
+paramètres dans (info "(org)LaTeX specific attributes") :
+
+- ~:environment tabu~ et ~:float t/nil~
+- ~:environment longtabu~ (implique ~:float nil~)
+
+#+begin_note
+Denis Bitouzé n'utilise pas (long)tabu, notamment parce que ça fait un moment
+que son auteur considère que l'actuelle version est à bannir
+(https://groups.google.com/d/msg/fr.comp.text.tex/GppOJENCcLc/dQV6Rc50-0AJ).
+
+En l'occurrence, l'~:environment longtable~ fait parfaitement l'affaire et peut
+même bénéficier d'un zest d'amélioration grâce au package ~array~.
+#+end_note
+
+En fonction des cas, jouer avec les paramètres :
+
+- ~:align lXr~
+- ~:font \tiny~ (plutôt que d'entourer le code de la table)
+- ~:width \linewidth~
+- ~:spread~
+
+Table will become a float if you give it a caption (even with a blank caption).
+You can still force it to be at a particular location.
+
+** Resize when exporting to LaTeX
+
+*** Answer
+
+#+LATEX_HEADER: \usepackage{tabularx}
+
+#+CAPTION: foo
+#+NAME: bar
+#+ATTR_LATEX: :environment tabularx :width .8\textwidth :align X|X|X|X
+| a | b | c | d |
+|---+---+---+---|
+| 1 | 2 | 3 | 4 |
+
+*** Other answer
+
+This requires some LaTeX plumbing work. A few tricks:
+
+First, use tabularx as suggested to stretch the columns automatically as
+the size of the table changes.
+
+- Use a smaller font size, such as :font \scriptsize
+- Enlarge the table horizontally (for example: :width 0.8\paperheight)
+- Put the page in landscape with the "pdflscape" package: wrap the table
+with "#+BEGIN_landscape ... #+END_landscape" and change :width to
+\paperheight
+- Use package "graphicx" and wrap the table in "#+LATEX:
+\resizebox{0.8\paperheight}{!}{ ... #+LATEX: }" to make the whole table
+smaller
+
+An example of the above in Org syntax (remember to call the necessary
+packages):
+
+#+BEGIN_landscape
+#+ATTR_LATEX: :options [htbp]
+#+BEGIN_table
+#+BEGIN_center
+#+LATEX: \resizebox{0.8\paperheight}{!}{
+#+CAPTION: A big table made small
+#+BEGIN_threeparttable
+#+ATTR_LATEX: :center nil :environment tabularx :width \paperheight :align XXXXXXXX :font \scriptsize :booktabs t
+...
+#+ATTR_LATEX: :options [flushleft]
+#+BEGIN_tablenotes
+\item[] Source: Someone on the Internet.
+#+END_tablenotes
+
+#+END_threeparttable
+
+#+LATEX: }
+#+END_center
+
+#+END_table
+#+END_landscape
+
+** Landscape
+
+> I'm not sure what version of org I was using at the time (2014), but
+> knew I'd done this. This might not be exactly what you wanted, but I
+> just used landscape instead of sideways table and know it worked:
+>
+> #+LATEX_HEADER: \usepackage{lscape}
+>
+> #+latex: \begin{landscape}
+> #+latex: \tiny
+>
+> #+attr_latex: :align llll|llllll|lllllll|lll :env longtable
+> | table | goes | here |
+>
+> #+latex: \end{landscape}
+
+This still works.  I use exactly this and it works with latest org.
+
+** Columns grouping
+
+org-mode tables are neat, and very easy to use. One of the features available,
+is column grouping by adding "<" and ">" to the required columns.
+
+** Convert a region to a table
+
+- ~C-u C-u C-u C-c |~ ::
+     *Prompt* the user for a regular expression that will be used as *separator* to
+     convert the region.
+
+     For example, to convert the following to a table:
+
+     24-11-13 - Andrew Lane - young sherlock Holmes, fire storm
+     3-12-13 - Richmal Compton - just Williams New years day
+     9-12-13 - richmal compton - still william
+     11-1-14 - Pc wren - beau geste
+     18-1-14 - Andrew Lane - young sherlock Holmes, the red leech
+     26-1-14 - Ian Fleming - casino royale
+     24-02-14 - Cory doctorow - little brother
+
+     Mark the region and then do
+
+     C-u C-u C-u M-x org-table-convert-region RET
+
+     When it prompts you for a separator regexp, type ' - ' (without the
+     quotes, but include the spaces).
+
+** Format
+
+It looks like you can use $2;%0.3f (i.e. specifying $2 as the source) as a
+formula to reformat the values in the current column (without needing to create
+a new column). So you could set that same formula in all the columns which need
+this formatting.
+
+** Formulas
+
+Only one ~#+TBLFM:~ line per table is allowed. Hitting ~C-c C-c~ on ~#+TBLFM:~ will
+re-apply formulas in that line.
+
+The *first lines above the first hline* are treated as *header* and are *exempt
+from calculation*. Formulas applying to these fields are ignored. It has to be
+like this, otherwise any column formula would destroy the header!
+
+Add a header line to the table to make it correct:
+
+| mini sandwiches                 | 261 | 1.00 | 260.00 |
+| rauwkostchotels                 |   2 |  36. |  72.00 |
+| koude hapjes                    | 130 |      |   0.00 |
+| dessertjes (in hapjes glaasjes) |  90 |    3 |   0.00 |
+|---------------------------------+-----+------+--------|
+| total                           |     |      |   332. |
+#+TBLFM: $4=$2*$3;%.2f::@2$3=30*1.2::@5$4=vsum(@1..@-1)
+
+- t ::
+     Display the output according to ~org-table-duration-custom-format~, which
+     you can customize: fraction of seconds, minutes or days.
+
+- T ::
+     Display seconds
+
+** Treat cells as strings
+
+Your formula is comparing symbols, so A==A is always true. But the result for
+A==B is the whole symbolic expression.
+
+Adding quotes to your row/column headers treats them as strings:
+
+|   | A | B | C |
+|---+---+---+---|
+| A | X | 0 | 0 |
+| B | 0 | X | 0 |
+| C | 0 | 0 | X |
+#+TBLFM: @<<$<<..@>$> = if ("$1"=="@1",X,0)
+
+** Calc vs Emacs Lisp functions
+
+Two variants come to mind, one using Calc's vector length function vlen, the
+other using elisp's length, which gives the size of a list:
+
+| Item          |
+|---------------|
+| tomato        |
+| banana        |
+| space shuttle |
+| orgmode       |
+|---------------|
+| 4             |
+| 4             |
+#+TBLFM: @6$1='(length '(@I..@II))::@7$1=vlen(@I..@II)
+
+** Calc tips
+
+Calc probably considers *Value* as an invalid operation (missing
+operands). You can simply ignore the header line
+
+  subscr(@<<$1..@>$1, @# - 1)
+
+or turn any suspicious value as a number
+
+  subscr(@<$1..@>$1, @# - 1);N
+
+** Debug table formula
+
+A good way to find such problems is the formula editor: press ~C-c '~
+somewhere in the table
+
+** Align tip
+
+Better than:
+
+  align=lcr
+
+this will work across all export back-ends:
+
+| <l>  |  <c>   |   <r> |
+| left | center | right |
+
+** Simplifying formulas
+
+#+TBLNAME: RC_Total
+|   | RC      |    FNI |    NVE |
+|---+---------+--------+--------|
+|   | 100 (%) |     50 |     50 |
+|---+---------+--------+--------|
+|   | 837.00  | 418.50 | 418.50 |
+| ^ |         |    FNI |    NVE |
+#+TBLFM: @3$3=@3$2*@2$3/100;%.2f::@3$4=@3$2*@2$4/100;%.2f
+
+If we simplify the references, removing references to the current column or
+current row, we finally see that we can now have a range formula, as the
+formula became identical for 2 cells.
+
+#+TBLNAME: RC_Total
+|   | RC      |  FNI |     NVE |
+|---+---------+------+---------|
+|   | 100 (%) |    0 |     100 |
+|---+---------+------+---------|
+| # | 1351.00 | 0.00 | 1351.00 |
+| ^ |         |  FNI |     NVE |
+#+TBLFM: @3$2=1351;%.2f::@3$3..@3$4=$2*@2/100;%.2f
+
+*** Another example
+
+On Sun, Sep 29, 2013 at 9:56 PM, Karl Voit <devnull@karl-voit.at> wrote:
+> | *Option* | *Evaluation 123* | *Evaluation 234* |
+> |----------+------------------+------------------|
+> | Option 1 |               27 |               26 |
+> | Option 2 |               22 |               24 |
+> | Option 3 |               16 |               16 |
+> | Option 4 |               16 |             13.5 |
+> | Option 5 |                8 |                9 |
+> | Option 6 |                2 |                4 |
+> |----------+------------------+------------------|
+> |          |               91 |             92.5 |
+> #+TBLFM: @8$2=vsum(@I$2..@II$2)::@8$3=vsum(@I$3..@II$3)
+
+I would use
+
+#+TBLFM: @>$<<..@>$> = vsum(@I$0..@II$0)
+
+or the shorter
+
+#+TBLFM: @>$<<..@>$> = vsum(@I..@II)
+
+The $<< vs. $2 etc. leaves TBLFM alone when moving around e. g. column
+$2.
+
+** Identity
+
+To copy literally one needs a Lisp formula:
+
+|---+----------+---+---|
+|   |    13:13 | - | 1 |
+| ^ |        h | s | n |
+|---+----------+---+---|
+|   | 13:13:00 | - | 1 |
+|---+----------+---+---|
+#+TBLFM: @3$2 = $h; T :: @3$3 = '(identity "$s") :: @3$4 = $n
+
+** With Elisp
+
+|                |  a |   b |  c |      d | row-total |
+|----------------+----+-----+----+--------+-----------|
+| check-sum      |  4 |   5 |  7 |   1000 |      1016 |
+|----------------+----+-----+----+--------+-----------|
+|                |  1 |   2 |  2 |      1 |         6 |
+|                |  3 |   4 |  5 |      6 |        18 |
+|----------------+----+-----+----+--------+-----------|
+| calculated-sum | ok | (1) | ok | (-993) |           |
+|----------------+----+-----+----+--------+-----------|
+# #+TBLFM: @>$<<..$>>='(let ((sum (apply '+ '(@II..@-1))) (expected @2)) (if (= sum expected) "ok" (format "(%s)" (- sum expected))));N::@2$>..@4$>=vsum($2..$5)
+
+** Count elements
+
+|---+---+---+-----|
+|   |   |   | NO  |
+|   |   |   | YES |
+|   |   |   | YES |
+|   |   |   | NO  |
+|   |   |   | YES |
+|---+---+---+-----|
+|   |   |   | 3   |
+#+TBLFM: @>$4='(apply '+ (mapcar (lambda (x) (if (string= "YES" x) 1 0)) '(@I$4..@II$4)))
+
+** Caption
+
+#+CAPTION[Caption for list of tables]: Caption for table.
+#+NAME:   tab:basic-data-1
+| ... | ... |
+
+CAPTION can have an optional value, and multiple caption lines can have as many
+optional values.
+
+Consecutive caption lines would be merged.
+
+  #+CAPTION[short caption]: long caption
+  #+CAPTION[short caption, continued]: long caption, continued.
+
+Moreover, if the "short" caption is too long to fit on one line, that
+line still needs to end with "]:" to be valid.
+
+  #+CAPTION[very very ... long "short" caption]:
+  #+CAPTION[continued even here]: long caption
+  #+CAPTION: long caption continued.
+
+Example:
+
+  #+attr_latex: :width 0.8\textwidth :placement [htb]
+  #+name: fig:harris-errors
+  #+caption[Structural effects of false transitives]:
+  #+caption: Structural effects of false transitives with the stratigraphic section in Figure [[fig:fig12-open]]:
+  #+caption: /left/, a Harris Matrix of contexts adjacent to Context 1 with false transitives for Contexts 5 and 6;
+  #+caption: /right/, a directed graph of contexts adjacent to Context 1 that excludes false transitives.
+  #+caption: The observed stratigraphic relationships for the two diagrams are shown on Table [[tab:harris-errors]].
+  [[file:~/Public/projects/936-harris-matrix/figure/fig-12-harris-td-adj-1-tred-edited.pdf]]
+
+** Formulas
+
+How about
+
+\(\mu s\)
+
+? Should work for both latex and html.
+
+Actually,
+
+\(\mu\text{s}\)
+
+should also work (producing an upright s, rather than the slanted s that
+the first example produces - personally I like the first one better).
+
+Not sure if the $ signs are causing problems: imo, it's a better idea
+to use the standard latex delimiters
+
+   \( ... \) for inline math
+   \[ ... \] for display math
+
+always.
+
+The html output makes use of MathJax but that should be no problem: by
+default, the output references the MathJax installation on orgmode.org.
+You might want to install on a local web server if you are going to make
+heavy use of it.
+
+What about ~\mu{}s~. It works for HTML:
+
+  &mu;s
+
+and LaTeX:
+
+  $\mu$s
+
+** :fmt (siunit)
+
+#+TBLNAME: test
+#+ORGTBL: SEND test orgtbl-to-latex :skip 2 :splice t :fmt (4"\\num{%s}")
+
+| Soll |   |   | Haben |
+|------+---+---+-------|
+|      |   |   | 39000 |
+
+I would like to export the 4 column of the table with the latex \num{} tag,
+see :fmt (4"\\num{%s}"), I got this from the manual.
+
+** How to extend wide tables into the margins
+
+Solution d'Eric Schulte :
+
+#+begin_src emacs-lisp
+;;; Wide tables extend into the margins
+(defun my-latex-wide-table-filter (table backend info)
+  "Transform \"wide\" environment tables to push into the margins of the page.
+This uses the \"changepage\" latex package.  To make a table
+wide, specify \":environment wide\" in the table's #+ATTR_LATEX
+line."
+  (when (org-export-derived-backend-p backend 'latex)
+    (let ((width-diff "-2.5cm")
+          (table-env "tabular"))
+      ;; (3) replace end markers
+      (replace-regexp-in-string
+       "^\\\\end\{wide\}"
+       (format "\\\\end{%s}\n\\\\end{adjustwidth}\n" table-env)
+       ;; (2) replace non-centered beginning markers
+       (replace-regexp-in-string
+        "^\\\\begin\{wide\}"
+        (format "\\\\begin{adjustwidth}{%s}{%s}\n\\\\begin{%s}"
+                width-diff width-diff table-env)
+        ;; (1) replace centered beginning markers
+        (replace-regexp-in-string
+         "\\\\centering[\n\r]\\\\begin\{wide\}"
+         (format
+          "\\\\begin{adjustwidth}{%s}{%s}\n\\\\centering\n\\\\begin\{%s\}"
+          width-diff width-diff table-env)
+         table))))))
+
+(add-to-list 'org-export-filter-table-functions
+             'my-latex-wide-table-filter)
+#+end_src
+
+Ma solution :
+
+#+BEGIN_mcchangemargin {-4.2cm}{0cm}
+... table here ...
+#+END_mcchangemargin
+
+** Code block execution
+
+#+name: longueur
+#+begin_src emacs-lisp :var x="foobar"
+(length x)
+#+end_src
+
+| 6 | 3 |
+#+TBLFM: @1$1='(org-sbe longueur)::@1$2='(org-sbe longueur (x \"bar\"))
+
+#+begin_warning
+CECI MARCHAIT DANS LE TEMPS.  QUEL EST LE PROBLÈME ???
+#+end_warning
+
+** Not centered (aligned to the left margin)
+
+#+attr_latex: :center nil
+| Nom de la table  | cf            |
+| Titre            | Craftspersons |
+| Titre (français) | Techniciens   |
+| Nom de domaine   | BldgOps       |
+| Commentaires     |               |
+
+* Markup
+
+** Structural markup elements
+
+From the most restrictive environment to the least one:
+
+- example block ::
+     Indentation, blank lines (excepted at the beginning and the end of the
+     block) and line breaks are preserved. No Org syntax whatsoever is
+     recognized within. This is like a source block without a language (you can
+     number lines...).
+
+- verse block ::
+     Indentation, blank lines (excepted at the beginning and the end of the
+     block) and line breaks are preserved. Org objects are recognized (e.g.,
+     emphasis) but not elements (e.g., paragraphs)
+
+     In a ~verse~ environment, there is an implicit line break at the end of each
+     line, and indentation and vertical space are preserved.
+
+- quote block and center block ::
+     They can contain anything, including elements (e.g., paragraphs,
+     lists...). Center blocks center their contents (duh!) and Quote blocks
+     make them stand out in some way.
+
+** Macros
+
+Macros target *small* substitutions (no carriage return) and are only expanded
+where one can find plain text (not in #+ lines, for example).
+
+Macros are available in paragraphs, verse blocks, table cells, some keywords
+(AUTHOR, DATE, TITLE and CAPTION), titles in headlines or inlinetasks, inline
+footnotes, and plain list item tags.
+
+In other words, macros can be inserted anywhere Org markup is recognized. In
+particular, this excludes:
+- all keywords (such as LATEX_HEADER) but CAPTION, TITLE, AUTHOR and EMAIL,
+- source blocks,
+- example blocks and
+- comments.
+
+You can avoid the repetition with a macro:
+
+  #+MACRO: cite @@latex:\cite{$1}@@@@odt:\cite{$1}@@
+
+and write in your document:
+
+  {{{cite(key)}}}
+
+Note that you will need to escape commas (with backslashed) in key.
+
+This also works for your more complicated example :
+
+  #+MACRO: cite2 @@latex:\cite[$1]{$2}@@@@odt:\cite[$1]{$2}@@
+
+Note -- Another possibility is using links as suggested by Tom S. Dye. These do
+not suffer from the newline problem you encountered. They do not format nicely,
+though, if you have complicated cite-constructions.
+
+Macro expansion is already *recursive*: the template can be another macro.
+
+I think multiline macros are not needed, as they would be redundant with
+Babel. Despite what is written (for now) in the documentation, macros
+should be used for simple replacements, and Babel machinery for
+everything else.
+
+Though, you can have a macro expand to a one-line Babel call if you want
+to.
+
+** Path substitution
+
+> I'd like to achieve something like the following (which does not work)
+>
+> #+MACRO: custompath  ~/some/place/where/the/code/resides
+> #+include: "{{{custompath}}}src/example.code"
+>
+> Macro-expansion generally works, but not in those circumstances.
+
+I think the manual is pretty clear about the locations where macros are
+expected to work. In this case, as you noticed, they won't.
+
+> Is there a way to achieve what I want, which I overlooked?
+
+You can expand such INCLUDE keyword using some markup of your own and
+a function within `org-export-before-processing-hook'. However, it will
+not work for nested INCLUDE keywords.
+
+** Macros for nested LaTeX braces
+
+If you want to insert raw LaTeX in an Org buffer, then \ce{^{238}U} is
+invalid because you cannot nest braces. You can write instead:
+
+  @@latex:\ce{^{238}U}@@
+
+or you can define a macro, e.g.,:
+
+  #+MACRO: ce @@latex:\ce{$1}@@
+
+and then use
+
+  {{{ce(^{238}U)}}}
+
+@@l:\ce{^{238}U}@@ is not so bad, nor is {{{ce(^{238)U)}}} with a properly defined macro
+template.
+
+** Macros vs Babel
+
+In the current model, macros are considered part of Org syntax, like,
+e.g., text markup. One advantage is that they can be parsed, so you can
+get information about them with tools like `org-element-context'.
+Though,, the obvious limitation is that they can only exist wherever Org
+syntax is defined. In particular, you wouldn't (at least, I hope) expect
+bold text in a LATEX keyword (or an example block...) to be recognized.
+There is no macro here either, and macros behaviour is consistent with
+other Org syntax.
+
+It wasn't always the case. Before Org 8.0, as already written on this
+ML, macros were, in some sense, more powerful as you could write one
+almost anywhere (even though "almost" was hard to define and explain).
+The manual also specified that they could be used to build complex
+constructs. I changed the model.
+
+Indeed, since Babel was introduced in Org, macros have been, at best, an
+awkward way to hack an Org document (e.g., definition are only one line
+long, they are hard to edit). Nowadays, Babel is really the way to go
+for this task: you can use the language of your choice, definitions are
+easily editable, and so on. Thus, it is acceptable to limit a bit macros
+as no user is deprived from total control over its documents. In that
+scheme, macros are still useful in the most simple cases, e.g., as small
+placeholders in the middle of the document, so they are still
+implemented, in a limited and somewhat protected environment.
+
+I think it somehow strikes a balance between ease of use and power, as
+both needs are covered. I understand that it is tempting to merge the
+two concepts, and it is partly possible since macros can contain Babel
+code themselves, but I strongly believe that these tools must focus on
+their own niche. Or, to put it differently, I don't think that macros
+should overlap too much with Babel.
+
+Here, the OP wants to build conditional LaTeX code within the Org
+document. This is far beyond macros' scope. I suggest to rely on Babel
+code for the task, or even a filter, instead. In any case, there's no
+need to extend macros past their current limitation.
+
+** Emphasis
+
+For completeness, you can "escape" an asterisk in Org using entities, in
+this case \ast{}, or \star{}:
+
+ "The person wanted to say \ast{}BSD. Now this is bold*"
+
+Unfortunately, for obvious reasons, this will not work in verbatim
+snippets, i.e, ~...~ and =...=, which is why at some point, Org will
+need to allow escaping ~ and = there.
+
+** Org-entities
+
+> J'ai bien trouvé :
+>
+>  ("rArr" "\\Rightarrow" t "&rArr;" "=>" "=>" "⇒")
+>
+> mais encore ? Il suffit (et il faut) de saisir la commande LaTeX ? Sans
+> assistance à la saisie comme le ferait auctex, c'est lourd...
+
+Pour répondre à ce petit point, non, il ne faut pas taper le code LaTeX (sans
+assistance, je sais), il faut taper le code de l'entité, genre « \ok » si tu
+as défini l'entité « ok » (je l'ai fait dans Emacs Leuven, pour celle-là et
+pour « nok »).
+
+Voir bel exemple sur
+http://lists.gnu.org/archive/html/emacs-orgmode/2011-02/msg00618.html.
+
+Tu peux d'ailleurs setter Org pour qu'il afficher les entités avec
+l'équivalent UTF-8, si possible (donc, pour voir le dessin de l'entité, plutôt
+que son code) :
+
+  (setq org-pretty-entities t)
+
+ou setting buffer par buffer (voir
+http://orgmode.org/manual/In_002dbuffer-settings.html)
+
+ou C-c C-x \
+
+If you need such a symbol inside a word, terminate it like this: ~\Aacute{}stor~~.
+
+So \Delta{}pH renders as ?pH.
+
+** Column view for editing properties
+
+I do not use column mode (yet). So far I am using the inevitable yasnippet
+templates to create an entry and manually filling out the properties.
+
+Numbers are right-aligned when a format specifier with an explicit width like
+~%5d~ or ~%5.1f~ is used.
+
+  #+COLUMNS:     %STATUS(Estado) %46ITEM(Descripcion) %10COST(Estimado) %10CASH(Real){+; %7.2f}
+
+*** Special properties
+
+| Name         | doc sec. 7.2 | org-special-properties | other places     |
+|--------------+--------------+------------------------+------------------|
+| ID           | yes          | no                     |                  |
+| TODO         | yes          | yes                    | yes (sec 10.3.3) |
+| TAGS         | yes          | yes                    |                  |
+| ALLTAGS      | yes          | yes                    |                  |
+| CATEGORY     | yes          | no                     | yes (sec 10.3.3) |
+| PRIORITY     | yes          | yes                    | yes (sec 10.3.3) |
+| DEADLINE     | yes          | yes                    | yes (sec 10.3.3) |
+| SCHEDULED    | yes          | yes                    | yes (sec 10.3.3) |
+| CLOSED       | yes          | yes                    |                  |
+| TIMESTAMP    | yes          | yes                    |                  |
+| TIMESTAMP_IA | yes          | yes                    |                  |
+| CLOCKSUM     | yes          | yes                    |                  |
+| CLOCKSUM_T   | yes          | yes                    |                  |
+| BLOCKED      | yes          | yes                    |                  |
+| ITEM         | yes          | no                     | yes (sec 10.3.3) |
+| FILE         | yes          | yes                    |                  |
+| LEVEL        | no           | no                     | yes (sec 10.3.3) |
+
+** Exporting
+
+*** Post-processing
+
+~post-process~ is meant for processing after an *asynchronous export* (e.g.,
+prepare a buffer in the current process).
+
+For other post-processing, you're looking after a filter.
+
+*** Export snippets
+
+You can also have macros generating raw code geared towards LaTeX or HTML
+back-ends (through *export snippets*). For example:
+
+#+MACRO: my-mod @@latex:\something{$1}@@@@html:<div class="something">$1</div>@@
+
+This is an example: {{{my-mod(text)}}}.
+
+*** org-element: Allow to escape escaping character before a comma (from Nicolas Goaziou) :mail:
+[2013-03-23 Sat 19:10]
+
+#+begin_verse
+With this patch, macro's arguments are read as the following:
+
+  "a,b"     -> '("a" "b")
+  "a\,b"    -> '("a,b")
+  "a\\,b"   -> '("a\" "b")
+  "a\\\,b"  -> '("a\,b")
+  "a\\\\,b" -> '(a"\\" "b")
+
+Note that with the patch, you only need to escape backslashes before
+a comma:
+
+  "a\\b\,c" -> '("a\\b,c")
+#+end_verse
+
+** Key bindings
+
+- ~M-h~ (~org-mark-element~) ::
+     Put point at beginning of this element, mark at end
+
+- C-c @ ::
+     The way to get the same behavior than ~C-c @~ is ~C-c C-^ M-h~.
+     ~M-h~ is very very handy, and probably not known enough!
+
+- C-c C-x C-w ::
+     Kill (cut) a subtree.
+
+- C-c C-x C-y ::
+     Yank (paste) the subtree. Note that if the subtree was folded when you cut
+     it, it will be pasted and folded.
+
+- C-c ^ k ::
+     Sort a collection of headlines by the total clocked time.
+
+** Comments
+
+"# " beginning in column 0.
+
+Note that you can use somewhat inline comments with ~@@comment:...@@~ syntax.
+
+*** Alternative (so that links, etc. are parsed and do work)
+
+If you want to ignore that part only during export, but still want to
+use keep it active in the buffer, I suggest to use a drawer, with an
+appropriate `org-export-with-drawers' value, e.g.,
+
+#+begin_src org
+,#+OPTIONS: d:(not "IGNORE_ME")
+
+:IGNORE_ME:
+[[http://orgmode.org]]
+:END:
+#+end_src
+
+** Checkboxes
+
+There are 3 states:
+- checked (or ticked) box,
+- unchecked (or empty) box,
+- transitory (or undecided or undefined) box
+
+and no box at all.
+
+If you need more states, I suggest using a property. Then the column view can
+be used to display a summary of the "sum" of all properties in the subtree.
+
+From a plain list, go back to the beginning and type ~C-u C-c C-c~ to add
+checkboxes to all items at once.
+
+** Org syntax for TexInfo manual
+
+Eli Zaretskii writes:
+>> Would it be reasonable to pick one part of the Emacs manual --
+>> doc/misc/org.texi, say -- and convert it to Org mode?  The idea is to see how
+>> well Org mode would work for representing all of the Emacs documentation, and
+>> perhaps we can convert it one manual at a time rather than trying to do it all
+>> at once.
+>
+> Good idea, IMO.  Any takers?
+
+The idea is good enough that it has already been done and mentioned at
+least three times in this very thread, with links to the result.  Since
+nobody seems to have looked at it, here's the Introduction from that Org
+manual in Org for your perusal.  If you look at it in Gnus it might even
+use org-mode for display.
+
+#+begin_src org
+,* Introduction
+  :PROPERTIES:
+  :TITLE: Introduction
+  :DESCRIPTION: Getting started
+  :END:
+{{{cindex(introduction)}}}
+
+,** Summary
+   :PROPERTIES:
+   :DESCRIPTION: Brief summary of what Org-mode does
+   :END:
+{{{cindex(summary)}}}
+
+Org is a mode for keeping notes, maintaining TODO lists, and doing
+project planning with a fast and effective plain-text system [...]
+
+  - a TODO list editor
+  - a full agenda and planner with deadlines and work scheduling
+    {{{pindex(GTD\\\, Getting Things Done)}}}
+  - an environment in which to implement David Allen's GTD system
+  - a simple hypertext system, with HTML and LaTeX export
+
+{{{cindex(FAQ)}}}
+
+Version 7.3 of this manual is available as a [[http://www.network-theory.co.uk/org/manual/][paperback book from
+Network Theory Ltd.]]
+
+{{{page}}}
+
+,*** Install from the Emacs package system
+
+Recent Emacs distributions include a packaging system which lets you
+install Elisp libraries.  You can install the development version of
+Org with {{{kbd(M-x package-install RET org)}}}.  You need to do this
+in a session where no {{{file(.org)}}} file has been visited.
+
+,** Activation
+   :PROPERTIES:
+   :DESCRIPTION: How to activate Org-mode for certain buffers
+   :END:
+{{{cindex(activation)}}}
+{{{cindex(autoload)}}}
+{{{cindex(ELPA)}}}
+{{{cindex(global key bindings)}}}
+{{{cindex(key bindings\\\, global)}}}
+{{{findex(org-agenda)}}}
+{{{findex(org-capture)}}}
+{{{findex(org-store-link)}}}
+{{{findex(org-iswitchb)}}}
+
+There are compatibility issues between Org mode and some other Elisp
+packages, please take the time to check the list (see [[Conflicts]]).
+
+The four Org commands {{{command(org-store-link)}}},
+{{{command(org-capture)}}}, {{{command(org-agenda)}}}, and
+{{{command(org-iswitchb)}}} should be accessible through global keys
+(i.e., anywhere in Emacs, not just in Org buffers).
+
+{{{cindex(Org mode\\\, turning on)}}}
+With this setup, all files with extension {{{samp(.org)}}} will be put
+into Org mode.  As an alternative, make the first line of a file look
+like this:
+
+#+begin_example
+   MY PROJECTS    -*- mode: org; -*-
+#+end_example
+
+{{{vindex(org-insert-mode-line-in-empty-file)}}}
+{{{noindent}}}
+which will select Org mode for this buffer no matter what the file's
+name is. See also the variable
+~org-insert-mode-line-in-empty-file~.
+
+Many commands in Org work on the region if the region is /active/. To
+make use of this, you need to have ~transient-mark-mode~
+(~zmacs-regions~ in XEmacs) turned on. In Emacs 23 this is the
+default, in Emacs 22 you need to do this yourself with
+
+#+header: :exports code
+#+header: :eval no
+#+begin_src emacs-lisp
+(transient-mark-mode 1)
+#+end_src
+
+{{{noindent}}} If you do not like ~transient-mark-mode~, you can
+create an active region by using the mouse to select a region, or
+pressing {{{kbdkey(C-,SPC)}}} twice before moving the cursor.
+
+For bug reports,  prepare a report and provide as much information as
+possible, including the version information of Emacs
+({{{kbdspckey(M-x emacs-version,RET)}}}) and Org ({{{kbdspckey(M-x org-version,RET)}}}),
+as well as the Org related setup in {{{file(.emacs)}}}. The easiest
+way to do this is to use the command {{{kbd(M-x org-submit-bug-report)}}},
+which will put all this information into an Emacs mail buffer so that you only
+need to add your description. If you are not sending the Email from within
+Emacs, please copy and paste the content into your Email program.
+
+{{{noindent}}} Thank you for helping to improve this program.
+
+,** How to create a useful backtrace
+   :PROPERTIES:
+   :DESCRIPTION: The best way to report an error
+   :END:
+
+{{{cindex(backtrace of an error)}}}
+
+If working with Org produces ...
+
+,*** Keybindings and commands
+    :PROPERTIES:
+    :DESCRIPTION: Bind useful commands to keys
+    :END:
+
+{{{kindex(C-c a)}}}
+{{{findex(org-agenda)}}}
+{{{kindex(C-c c)}}}
+{{{findex(org-capture)}}}
+
+The manual suggests two global keybindings: {{{kbd(C-c a)}}} for
+~org-agenda~ and {{{kbd(C-c c)}}} for ~org-capture~.
+
+#+comment: If you prefer, you can compile the manual without the command names by unsetting the flag ~cmdnames~ in {{{file(org.texi)}}}.
+#+end_src
+
+* Graphics
+
+** Insert images
+
+Also relates, how do you guys recommend currently to store the
+images/attachment used in org files as link? pile them all in one big folder,
+separate folder per org file, other method?
+
+** Image options
+
+Org knows about a few selected keywords (~:height~ and ~:width~) and uses ~:options~
+for every other option.
+
+** Gnuplot
+
+** Control image width and placement
+
+To resize the generated graphics from R, put:
+
+#+begin_src R :results graphics :file boxplot.png
+# some R code
+#+end_src
+
+#+begin_center
+#+ATTR_LATEX: :width 0.75\linewidth
+#+results:
+[[file:boxplot.png]]
+#+end_center
+
+That is, no need to name the block to *decorate the results*.
+
+** PGFplots
+
+** TikZ
+
+** List of figures
+
+Your example would be something like
+
+#+OPTIONS: toc:nil
+#+TOC: figures ## <-- not implemented currently
+#+LATEX: \listoffigures
+
+There was no caption associated with the image, so it was not put in a figure
+environment, it was just inlined: inline images do not contribute to the list
+of figures.
+
+As Rasmus pointed out, #+caption was incorrectly associated with the code
+block, rather than with the resulting image. The trick is to name the code
+block and its results block, using the same name: that ties them together, so
+that further execution of the code block does not produce a new results block.
+Then you attach #+caption to the results block:
+
+#+begin_src org
+,#+name: foo
+,#+begin_src ...
+...
+,#+end_src
+
+,#+caption: bar
+,#+results: foo
+....
+#+end_src
+
+It used to be that the naming was mandatory: the intervening #+caption line
+would cause babel to produce a new results block. ISTR that Nicolas fixed it
+so that the naming is no longer necessary and babel will DTRT - IOW, the
+following will work:
+
+#+begin_src org
+,#+begin_src
+...
+,#+end_src
+
+,#+caption: bar
+,#+results:
+#+end_src
+
+** List of
+
+#+TOC: listings
+
+No need for the specific latex tags below it seems, as #+TOC seems to
+output correctly in latex now.
+
+#+LATEX: \listoftables
+#+LATEX: \listoffigures
+
+** Reference to figures
+
+See Figure[[fig:screenshot]] for screenshot.
+See Figure[[fig:manual]] for printed version of Org's manual.
+
+#+CAPTION: Org mode screen shot
+#+name: fig:screenshot
+[[http://orgmode.org/img/main.jpg]]
+
+This is org-mode logo: [[http://orgmode.org/img/org-mode-unicorn-logo.png]]
+(no caption, excluded from ordinal list).
+
+#+CAPTION: Org mode manual
+#+name: fig:manual
+[[http://orgmode.org/img/org-mode-7-network-theory.jpg]]
+
+** Inline images
+
+~org-redisplay-inline-images~ is bound to ~C-c C-x C-M-v~.
+
+* Advanced Search
+
+- "q" just buries the buffer
+- "x" will also kill the buffer.
+
+| Command     | Where?           | What?    | Comment                       |
+|-------------+------------------+----------+-------------------------------|
+| C-s         | current file     |          |                               |
+| C-u C-c C-w | all refile files | headline | not a search, more completion |
+|             |                  |          |                               |
+
+** How to search?
+
+- speedbar
+- helm-org for h1 and h2
+- C-c \ +foo+bar
+- C-c \ :important:
+- C-c / m <matchers>
+- C-c a /
+- C-c / / regexp
+- C-c C-x < et C-c C-x >
+- (C-u) C-c C-j org-goto
+- C-s
+- C-o occur
+- C-c a < s term1 term2
+
+There's also `worf-goto` (https://github.com/abo-abo/worf) that does
+the same task as `helm-org-headlines`, and uses helm as well, but has
+a better presentation, in my opinion.
+
+** C-s
+
+Attention : C-s ne cherche pas dans la partie cachée des liens...
+
+~C-s~ ne trouve que la dernière occurrence de ~vdiw~, dans l'exemple suivant :
+
+   2696:- [[file:/mcpflow@vdiw-pfiweb:/cygdrive/c/Program%20Files/Apache%20Group/Tomcat%204.1/webapps/PFlowJSP2/styles/PflowPrint.css][PflowPrint.css]]
+   2697:- [[file:/mcpflow@vdiw-pfiweb:/cygdrive/c/Program%20Files/Apache%20Group/Tomcat%204.1/webapps/PFlowJSP2/styles/PflowUI.css][PflowUI.css]]
+   3045:http://vdiw-pfiweb/PFlowAdmin/.
+
+~Occur~, lui, trouve les 3...
+
+** C-u C-c C-w
+
+Jump to an header (instead of doing a refile, when used without the ~C-u~).
+
+** org-search-view (C-c a s)
+
+See http://orgmode.org/worg/org-tutorials/advanced-searching.html.
+
+Works on *files in* ~org-agenda-files~ + ~org-agenda-text-search-extra-files~.
+
+*** Find entries
+
+- Type all the words you want for your search (implicit AND):
+  ~portable dvd player~
+- Put phrases in quotes: ~"hd ready"~
+- Use regexp (using *curly brackets*!) for any of these words (explicit OR):
+  ~{sony\|panasonic}~
+- Put a minus sign in front of words, phrases or regexps you don't want:
+  ~-accessories~
+
+*** Use regular expressions to search more precisely
+
+Org search view supports the basic regular expressions, where most characters
+are treated as literals (they match only themselves) with the following
+exceptions:
+
+- . :: matches any single character
+- [0-9] :: matches a single character contained within the brackets
+- [^A-Z] :: matches a single character not contained within the brackets
+- ^ :: matches the beginning of any line
+- $ :: matches the end of any line
+- \(java\|c++\) :: group of alternatives
+- * :: matches the preceding element zero or more times
+- \{3,5\} :: matches the preceding element at least ~3~ and not more than ~5~
+  times
+
+It also supports some Perl extensions, such as:
+
+- \s- :: matches a space character (to be precise, it matches all characters
+  which are in the *whitespace character class*, see [[http://www.emacswiki.org/emacs/EmacsSyntaxTable][Emacs Syntax Table]])
+
+*** Narrow your results
+
+- Add new words you want or don't want using ~[~ or ~]~
+- Add new regexps you want or don't want using ~{~ or ~}~
+- Search within *tagged* entries: ~biking Italy :errands:~ -- this does not cover
+  inherited tags (use ~org-tags-view~ for that)
+- Search for terms appearing only *in the headline* (including tags): ~*salsa
+  dance~
+- Search for terms appearing only *in active todos*: ~!book flight~
+- Search for *exact terms* only (no partial match): ~:license registered nurse~
+  will not match ~licensed~ nor ~licenses~.
+
+You can mix several of the 3 last searches, if you put the signs ~*~, ~!~ and ~:~ /in
+that order/ in front of the first search term.
+
+** occur (C-c / /) or multi-occur (C-c a /)
+
+Search for *exact (regexp) phrases*.
+
+** org-occur
+
+** org-occur-in-agenda-files
+
+** rgrep
+
+I kludged M-x rgrep so it could search all Org files and "reveal" contents
+when visiting hits. Well, the "reveal" does not always work, but yet, the
+quicker search is constantly useful to me.
+
+I suggest you use https://github.com/emacs-helm/helm
+which work out of the box with *recursive grep* and doesn't need find and
+xargs, only Gnuwin32 grep >=2.5.4.
+
+* Navigation
+
+- ~org-goto~ (~C-c C-j~) ::
+
+* Inserting dates
+
+|  You enter | Org understands   |
+|------------+-------------------|
+|          . | today (21 Aug)    |
+|        +1d | tomorrow (22 Aug) |
+|        +4d | in 4 days         |
+|          4 | 4 Sep             |
+|        Fri |                   |
+| 2013-05-10 | 10 May 2013       |
+
+** Sexp
+
+#+begin_src org
+,*** 09:05-09:55 CS 7637 Weekly Class @ Klaus 2447
+    # <%%(org-class 2014 8 18 2014 12 12 1)>
+#+end_src
+
+#+begin_src org
+,%%(org-anniversary 2015 03 26) Glory %d Birthday
+#+end_src
+
+#+begin_src org
+,** Friday
+
+,*** 8:30am Scrum Daily
+    <%% (MemQ (calendar-day-of-week date)'(5))>
+
+,*** 12:00pm Lunch
+    <%% (MemQ (calendar-day-of-week date)'(5))>
+#+end_src
+
+* Agenda
+
+To exclude a specific TODO keyword or so, you can try agenda filters.
+Check them out in the manual and in also check out the variable
+org-agenda-tag-filter-preset.
+
+To exclude a specific tree, you can try to tag the tree with the ARCHIVE
+tag.
+
+** Bulk editing
+
+"m" adds a mark to the heading under point, "M-m" toggles the mark. So multiple
+"m"s will always leave the heading marked, while multiple "M-m"s will toggle
+back and forth between marked and unmarked. Hit "U" to unmark all.
+
+Then hit "B" to get a little dispatcher asking you what to do with the marked
+headings.
+
+** Random scheduling
+
+I don't think there's anything built-in that will do this -- I'd recommend just
+rescheduling everything to Monday morning next week, and then do finer-grained
+rescheduling on the Monday.
+
+You might be amused to try the "random scatter" rescheduling option: mark the
+relevant todos, "B" for bulk action, then "S" to shotgun them over the next
+N days.
+
+I tried the random scatter. This is a really good method for procrastination!
+I ended up with the method you said. I schedule those things now on the
+beginning of the week or month (or year?) and maybe add a special tag or todo
+keyword.
+
+** Search in the agenda
+
+Manually do ~=~ search-string in the agenda buffer (certainly not known enough as
+a filter agenda command).
+
+** Change timestamps
+
+You can change the active (?) timestamp from the agenda with ~>~.
+
+** View
+
+Is it possible to ask org mode to report a list of TODO items that I worked on
+over a period of time?
+
+In Agenda view,
+
+- ~v A~  for view archive files
+- ~v L~  for *view Log*
+- ~v l~
+- ~v r~
+
+** Track Time
+
+Need to report the billable hours - no problem!
+
+- C-c C-x C-z ::
+     ~org-resolve-clocks~
+
+- C-c C-x C-x ::
+     ~org-clock-in-last~
+
+- C-u M-x org-clock-in-last ::
+
+- C-u C-u M-x org-clock-in-last ::
+
+- ~v c~ ::
+     Great agenda view!  See ~org-agenda-clock-consistency-checks~
+
+> You might want to check out Brent's answer to a similar question I
+> asked a bit back (basically an expanded version of some answers given
+> above):
+> - http://www.mail-archive.com/emacs-orgmode@gnu.org/msg40499.html
+
+I haven't tought to the "K" option!
+
+The total time displayed in the modeline (per day, or grand total) can be set
+on a subtree basis. See the ~CLOCK_MODELINE_TOTAL~ property.
+
+** Add todo/note at current day
+
+> when im in the agenda view (buffer, ie C-c a a) i have the week by
+> day. i can move from day to day with up/down etc. can i somehow issue
+> a "make todo/note" command while point is on a specific day? this is
+> to mimic the classic calendars way of adding an appointment
+
+Hit "k" while point is on your target date. It will start the capture
+process, and any capture template that has a timestamp in it will get
+the timestamp set to the date under point by default. Give it a shot!
+
+** All headlines with clocked time
+
+> All headlines with time clocked for the specified time range, or
+> without time clocked for specified time range
+
+With latest Org, *C-u C-u C-c C-x C-d* will prompt for a time range
+and display clocked headlines in this time range.  This is not a
+separate list, this is just an overlay on the buffer.
+
+>> See `org-clock-display-default-range'.  Basically, clock display only
+>> consider clocks in the *current year, by default*.
+>
+> For me, what makes more sense is "show all" (as, unlike dynamic blocks,
+> we have no visible indication of what's get considered in the total).
+
+With a double prefix argument, you can specify interactively an
+*arbitrary wide range* (e.g., "-15y" "+15y").
+
+** C-u
+
+En fait, ~C-u~ devant ~C-c C-x C-i~ ou ~C-c C-x C-j~ appelle le /dispatcher/ pour
+choisir une tâche récente.
+
+** Effort
+
+New command ~org-inc-effort~, which will increment the effort value.
+It is bound to ~C-c C-x E~ and to ~E~ as a speedy command.
+
+Proper syntax for effort range is simply:
+
+#+begin_src org
+  :Effort: 4-12
+#+end_src
+
+** How much time did I work on that (sub-)project?
+
+~C-c C-x C-d~
+
+** How much time did I work for that client in 2013?
+
+~C-c a < a R v y~
+
+** Concatenate agenda views
+
+You can concatenate agenda views in the same *Org Agenda* buffer.
+
+First load your first view, then hit `A' in the agenda buffer to load another
+view.
+
+* Exporting
+
+Reference document for the new exporter: [[http://orgmode.org/worg/dev/org-export-reference.html][Org export reference documentation]].
+
+~C-u C-c C-e~ repeats the previous export action, that is extremely useful.
+
+** Exporting one big file
+
+You don't have to compile the whole document every time. You can export
+a subtree: C-c C-e, C-s changes the export scope.
+
+** Export options
+
+  Export options can be set: globally with variables; for an individual
+  file by making variables buffer-local with in-buffer settings, by
+  setting individual keywords, or by specifying them in a compact form
+  with the '#+OPTIONS' keyword; or for a tree by setting properties.
+  Options set at a specific level override options set at a more general
+  level.
+
+There are three ways (four if you use a subtree export) to tweak export
+settings. The last sentence means that more specific ways have
+precedence over more general ones. IOW:
+
+  #+OPTIONS or #+KEYWORDS > variables
+
+and in the case of a subtree export:
+
+  Properties > #+OPTIONS or #+KEYWORDS > variables
+
+** Date
+
+In ISO 8601:
+
+   #+DATE: {{{time(%Y-%m-%d)}}}
+
+** Affiliated keywords
+
+An affiliated keyword ("attribute") is a property applied to the element (a
+block?) right after it.
+
+Examples:
+- ~#+CAPTION:~
+- ~#+HEADER:~
+
+You can attach attributes (which is a subset of "affiliated keywords"
+category) to any element excepted clock, headline, inlinetask, item,
+planning, node-property, section and table-row types.
+
+So, plain lists can have attributes, but not items. There are
+workarounds, though. For example, you can use an export snippet at the
+beginning of the item to mark the correct answer. Hence, assuming "qcm"
+is the name of your backend, you could use:
+
+  #+attr_qcm: :type mct
+  - answer a
+  - @@qcm:correct@@ answer b
+  - answer c
+
+  - Options for blocks and lists:
+
+*** Other
+
+#+begin_src org
+  Sensation, perception, and memory are of particular
+  interest to which group of contemporary psychologists?
+
+  1. psychoanalysts
+  2. behaviorists
+  3. humanistic psychologists
+  4. <<answer>> cognitive psychologists
+
+  The correct answer is [[answer]] because
+#+end_src
+
+*** Metadata relative to export back-ends
+
+Metadata relative to export back-ends is stuffed into ~#+attr_<backend>~
+affiliated keywords.
+
+Attributes apply to the next element, right after them.
+
+** Back-end specific code
+
+Org doesn't cover all LaTeX facilities. There are ~#+LATEX:~ and
+~#+BEGIN_EXPORT LATEX~ ... ~#+END_EXPORT~ to fill the gap.
+
+~#+begin_export latex~ (like ~#+begin_export html~, ~#+begin_export ascii~,
+~#+begin_export md~...) are "export blocks", which basically means "insert
+contents as-is in output from matching export back-end, ignore everything in
+other back-ends.".
+
+They are relative to *export back-ends*, not *languages*. And there's no Org
+back-end so far. So, ~#+begin_org~ does not make much sense for now.
+
+On the other hand, when you want to write in a foreign language, you use
+~#+begin_src blocks~.
+
+*Inline version* --- The syntax for this has changed, now any backend-specific
+blocks can be exported with ~@@backend:foo@@~. So yours should be
+~@@html:<a href="somewhere">some text</a>@@~.
+
+In November 2014, Nicolas added export block sub-editing: you can use ~C-c '~ in
+~#+begin_export latex...#+end_export~ blocks and alike.
+
+** Special blocks
+
+Constructs like #+begin_code are called "special blocks". They are not meant
+to be used for source code. Use #+begin_src instead.
+
+  #+attr_latex: :options [Physiologie]
+  #+begin_definition
+    ...
+  #+end_definition
+
+or
+
+  #+label: defn:my-great-definition
+  #+attr_latex: :options [My Great Definition]
+  #+begin_definition
+  Blah blah.....
+  #+end_definition
+
+*(Should it be with "{...}" instead of "[...]"?)*
+
+#+attr_latex: :options [foo]
+#+begin_bar
+x
+#+end_bar
+
+** Export (tables, agenda views?) to CSV
+
+** Export to text
+
+** Export to HTML
+
+HTML5 audio / video works well for me. Here are two examples:
+
+#+begin_export html
+<div id="audio-division">
+  <audio
+    id="audio-tag"
+    controls
+    preload="metadata">
+    <source src="quadratic.mp3"/>
+    Your browser does not support the <code>audio</code> tag.
+  </audio>
+</div>
+#+end_export
+
+#+begin_export html
+<div id="video-division">
+  <video
+    id="video-tag"
+    src="quadratic.webm"
+    controls
+    preload="metadata">
+    Your browser does not support the <code>video</code> tag.
+  </video>
+</div>
+#+end_export
+
+Styling is done via a CSS file.
+
+** Export to PDF
+
+According to section 12.7.2 in manual, ~LATEX_HEADER_EXTRA~ will not be loaded
+when previewing LaTeX snippets, unlike to ~LATEX_HEADER~.
+
+Snippets previewing calls ~latex~ back-end (class used in ~org-format-latex-header~
+is ~article~).
+
+** Export to ODT
+
+*** Use OTT style sheet for ODT documents
+[2016-07-28 Thu 09:41]
+
+#+begin_verse
+> Export a document to ODT with the ugly verse environment, then either
+> locate the 'OrgVerse' style in the LibreOffice 'Stylist' and edit it
+> there, or simply right-click on a verse and choose 'Edit Paragraph
+> Style' from the menu. Choose a different font. Change any other styles
+> (e.g. headings) as you like. Save the modified document in a convenient
+> place, then use it as an Org ODT styles file as described in the manual.
+
+After modifying the odt file this way, I haved it as ott and included as
+a style file in my org file, worked nicely
+#+end_verse
+
+From [[http://mid.gmane.org/87twfap5tu.fsf%40mat.ucm.es][Email from Uwe Brauer: Re: verse]]
+
+** Order of execution for buffer being EXPORTED
+
+The order is (see the ~org-export-as~ function):
+
+#+begin_note
+There is also a step that removes any COMMENT subtree at the very beginning of
+export process).
+
+It is special only at the beginning of a headline (but past TODO keyword and
+priority cookie, if any) and is primarily export related.
+#+end_note
+
+1. Run ~org-export-before-processing-hook~ at the beginning of the export
+   process
+
+2. *Include files* through ~#+INCLUDE:~ keywords
+
+3. *Expand macros*
+
+   It has to be run twice. See comments in ~org-export-as~:
+
+       Expand export-specific set of macros: {{{author}}}, {{{date}}},
+       {{{email}}} and {{{title}}}. It must be done once regular macros have
+       been expanded, since document keywords may contain one of them.
+
+   IOW it handles macros in #+TITLE and other document keywords. I don't think
+   the second run is as long as the first one, though.
+
+4. *Evaluate Babel code* (that is, execute src blocks)
+
+   You can call ~(org-export-execute-babel-code)~ to get what is really parsed
+   once Babel code is expanded.
+
+5. Run ~org-export-before-parsing-hook~ just before parsing to allow for heavy
+   structure modifications
+
+6. Parse the buffer
+
+   To see what is really parsed, call ~org-export-blocks-preprocess~ on the
+   buffer:
+
+   #+begin_src emacs-lisp
+   (let ((org-current-export-file (current-buffer)))
+     (org-export-block-preprocess))
+   #+end_src
+
+   The parse-tree _is_ a list. To convince yourself, evaluate the following in
+   any Org buffer:
+
+   #+begin_src emacs-lisp
+   (listp (org-element-parse-buffer))
+   #+end_src
+
+   Running ~org-element-parse-buffer~ on your buffer might be *illuminating*.
+
+   My eyes sometimes like this approach to viewing lisp objects:
+
+   #+begin_src emacs-lisp
+   (pp-to-string (org-element-parse-buffer))
+   #+end_src
+
+7. Kick-in the export back-end.
+
+Note that "noexport" sub-trees are not inhibited. The are just skipped when
+the parse tree is processed.
+
+Unlike ~COMMENT~ subtrees, ~:noexport:~ doesn't mean Babel blocks within shouldn't
+be evaluated. It just means contents will eventually be ignored.
+
+Note -- COMMENT has to be at the start of the headline text, which starts after
+any TODO keyword and priority character (see `org-heading-components').
+
+Note -- Comments are always comments (really).  However, *the COMMENT keyword is
+only active during export*. That means the behaviour will differ unexpectedly
+when exporting a document
+
+Note -- Variables are bound in the *temporary* buffer copy created for the
+translation but back-ends commands are only given a string (or a buffer or a
+file name) containing the output. At this time, the copy isn't alive anymore.
+
+- TODO COMMENT is a commented task (i.e., a TODO headline)
+- COMMENT TODO is a commented headline whose title happens to start with "TODO"
+
+** Keywords and node properties
+
+*Export keywords* apply to a *file*. They should be made as simple as possible:
+
+- TITLE
+
+  Note -- The way not to insert a title is simply to add an empty title like
+  this: ~#+TITLE:~.
+
+- DATE
+
+- LATEX_CLASS
+
+Now, /every/ property set through an export keyword can also be defined with an
+*headline property*.  That property has the same name as the *buffer keyword*, with
+an ~EXPORT_~ prefix (i.e ~#+DATE:~ and ~:EXPORT_DATE:~).  So, you can have
+~EXPORT_TITLE~, ~EXPORT_AUTHOR~, ~EXPORT_OPTIONS~, etc.
+
+This is also true for keywords defined by back-ends (~#+LATEX_CLASS:~ and
+~:EXPORT_LATEX_CLASS:~).
+
+In order to avoid confusion, in Org 8, Nicolas Goaziou has renamed buffer
+keyword setting select tags (resp. exclude tags) from EXPORT_SELECT_TAGS
+(resp. EXPORT_EXCLUDE_TAGS) to SELECT_TAGS (resp. EXCLUDE_TAGS).
+
+*Export properties* (node properties) apply to a *subtree* (export scope is
+"Subtree" in export dispatcher). They should pollute as little namespace as
+possible:
+
+- EXPORT_TITLE
+- EXPORT_DATE
+- EXPORT_LATEX_CLASS
+
+Example:
+
+#+begin_src org
+,** Changes adopted at CSE committee meeting [2013-11-25 Mon]
+   :PROPERTIES:
+   :EXPORT_FILE_NAME: ThomasWileyCloseOf-11-25-2013
+   :EXPORT_TITLE: Thomas Wiley as Adopted by CSE Committee 25 November 2013
+   :EXPORT_LATEX_HEADER: \usepackage[margin=1in]{geometry}
+   :EXPORT_OPTIONS: toc:nil
+   :END:
+#+end_src
+
+** Explain commonly used options
+
+See (info "(org) Export settings").
+
+Options (see variable ~org-export-option-alist~ and function
+~org-get-current-options~):
+
+- H ::
+     Set the number of headline levels for export
+     + ~3~
+
+- num ::
+     Turn on/off section-numbers
+     + ~t~
+     + ~nil~
+
+- toc ::
+     Turn on/off table of contents, or set level limit (integer)
+     + ~t~ (actually ignored if you have not asked for numbering)
+
+       ~num:nil~ causes unnumbered sections in LaTeX (~\section*{...}~) which are not
+       entered into the ~.toc~ file (that's a LaTeX limitation, not an org-mode
+       one), so the LaTeX exporter wants both ~num:~ and ~toc:~ to be enabled before
+       it produces a table of contents.
+
+     + ~1~
+     + ~2~
+     + ~nil~
+
+- ^ ::
+     Turn on/off TeX-like syntax for subscripts (via *underscore*) and
+     superscripts (via carets)
+     + ~{}~ :: a_{b} will be interpreted, but the simple a_b will be left as it is.
+     + ~t~
+     + ~nil~ :: disable superscripts and subscripts
+
+- tex ::
+     Turn on/off simple TeX macros in plain text + configure export of LaTeX
+     fragments
+     + ~t~
+     + ~nil~
+
+- skip (still exist?) ::
+     Turn on/off skipping the text before the first heading
+     + ~nil~
+     + ~t~
+
+- d ::
+     Turn on/off inclusion of drawers, or list drawers to include
+     + ~nil~
+     + ~(HIDE)~
+     + ~("EN")~
+
+     #+begin_src org
+     ,#+OPTIONS: d:(not "IGNORE_ME")
+
+     :IGNORE_ME:
+     [[http://orgmode.org]]
+     :END:
+     #+end_src
+
+- todo ::
+     Turn on/off inclusion of TODO keywords into exported text
+     + ~t~
+     + ~nil~
+
+- tags ::
+     Turn on/off inclusion of tags, may also be ~not-in-toc~
+
+- stat ::
+     Turn on/off subtasks cookies
+
+- p ::
+     Turn on/off planning info (DEADLINE, etc.).
+     + ~with-planning~ (see ~org-export-with-planning~)
+
+For the full list, go to http://orgmode.org/manual/Export-options.html.
+
+- ' ::
+     Turn on/off smart quotes
+
+- c:t ::
+     Export with *clock times*
+
+
+The variable org-export-with-special-strings controls the translation of
+horizontal ellipsis and dashes. Turn off that variable (e.g. through
+customize-variable) to avoid translations.
+
+To apply this setting only to a file or subtree, use the - export option:
+,#+OPTIONS: -:nil
+
+The affected translations are (as of orgmode 8.2.6):
+ Org     HTML     LaTeX    UTF-8
+-----+----------+--------+-------
+ \-    &shy;      \-
+ --    &ndash;    --         \226
+ ---   &mdash;    ---        \227
+ ...   &hellip;   \ldots     \205
+
+** Export this entry only
+
+- C-c C-e 1 + export type [p/d/o/O/h/b] will only export the headline on which
+  the cursor resides.
+
+If various things are spread around, you can also visit those
+headlines, tag with :export: (C-c C-c) and then run C-c C-e as usual
+to export those. Then I'll do C-c / m export RET to show only the
+headlines tagged export and untag them when I'm finished.
+
+** Code for the LaTeX back-end
+
+>> You're writing LaTeX code in an Org buffer. This is only possible to
+>> a limited extent. In particular, these lines should indeed go within
+>> a LaTeX block.
+>
+> Within a LaTeX block (#+begin_export latex) or within a Babel block for LaTeX
+> language (#+begin_src latex)?  Do you make a difference?
+
+There's a big difference.
+
+,#+begin_export latex means "paste this code unmodified in the latex back-end,
+and only in the latex back-end". Nothing is evaluated.
+
+With a #+begin_src latex block, depending on :exports parameter, you can
+produce something (in this case, probably an image file) and create
+a link valid in any back-end, as long as it supports the file format.
+
+Both are possible.
+
+From [[http://mid.gmane.org/87bog1nw42.fsf%2540gmail.com][Email from Nicolas Goaziou: Re: {new exporter} latex: why ]]
+
+** BIND
+
+~BIND~ keywords only bind the variable during the *export* process, i.e. Org to
+LaTeX translation in this case.
+
+File compilation to PDF is a post-processing thing, these keywords don't
+survive that long. You may use file local variables instead.
+
+** File-local export filters
+
+>> OK, I'll try this. However, if the code is a bit more extensive, an
+>> SRC block would make it more comfortable to maintain this code inside
+>> a file. If I want to write a somewhat complex filter function, it is
+>> not convenient to do so in #+BIND line.
+>
+> I can't see why it would be inconvenient, since you needn't define the
+> filter within the BIND keyword.
+>
+> Anyway, you can write a source block that sets locally the filters. That
+> should work too.
+
+Indeed, this can be done.  Here is an example (thanks also to Eric for
+quick help with the export arguments):
+
+#+begin_src org
+,* Special export setup						   :noexport:
+
+,#+begin_src emacs-lisp :exports results :results none
+  (defun my-org-export-filter-timestamp-function (timestamp backend info)
+    "removes relevant brackets from a timestamp"
+    (when (org-export-derived-backend-p backend 'html)
+      (replace-regexp-in-string "&[gl]t;\\|[][]" "" timestamp)))
+  (make-local-variable 'org-export-filter-timestamp-functions)
+  (add-to-list 'org-export-filter-timestamp-functions
+               'my-org-export-filter-timestamp-function)
+,#+end_src
+#+end_src
+
+** [#A] LaTeX blocks to be evaluated!!!!
+  :PROPERTIES:
+  :Created: [2013-02-11 Mon 17:19]
+  :END:
+
+Currently the machinery used to generate images of inline latex
+equations is used to evaluate latex code blocks.  So e.g., the following
+works as "expected".
+
+    #+begin_src latex :file write-fisher.pdf :results raw
+    \begin{equation*}
+      P_{i} = \frac{(2N)!}{i! (2N-i)!} p^{i}q^{2N-i}
+    \end{equation*}
+    #+end_src
+
+    #+RESULTS:
+    [[file:write-fisher.pdf]]
+
+In this case it is all a matter of balancing what the majority of users
+think is "expected".  If specifying a particular document class is
+important, than I am sure that it shouldn't be hard to update the
+org-babel-execute:latex function to check for the presence of
+\begin{document} and handle those cases differently (in a similar way to
+how org-babel-execute:C checks for a main function).
+
+If specifying the document class is not required your example could be
+converted to the (arguably preferable) example below.
+
+    #+begin_src latex  :file foo.pdf :results raw
+    ...some text...
+    #+end_src
+
+    #+RESULTS:
+    [[file:foo.pdf]]
+
+From [[http://mid.gmane.org/877gme6cxa.fsf%2540gmail.com][Email from Eric Schulte: Re: latex code block evaluatio]]
+
+> #+begin_export latex
+>   \begin{equation*}
+>     r = a
+>     + b
+>     - c
+>   \end{equation*}
+> #+end_export
+
+This is a bit different from what the OP is asking for. A LaTeX block
+will only be exported by a latex (or derived) back-end. On the other
+hand, *\[1+1\]* may be *exported by* any back-end (for example using *mathjax*
+in html).
+
+the equivalent would be a LaTeX environment:
+
+  \begin{equation*}
+  r = a
+  + b
+  - c
+  \end{equation*}
+
+** Equations
+
+And would will be if one doesn't use *MathJax*? For example, I prefer to use
+*dvipng* to generate PNG images (there are several reasons for this).  So,
+basically, this is a special case, and an user evidently knows about this.
+
+* Publishing
+
+You can use the publish mechanism for Org to PDF as well.
+
+If source and dest files are local to the same directory, you don't need a
+project. You can use the Makefile.
+
+If, OTOH, source and dest are in different directories, you'd better use a
+publishing project.
+
+Export = export a single file
+Publish = publish a set of files. More extensive configuration
+capabilities. Can also be used to publish single file.
+
+Publish provides very extensive configuration capabilities, which include a
+preparation-function and a completion-function hook. The completion
+function can be used to ftp or rsync or otherwise copy data to the target
+directory. Have a look at:
+
+http://orgmode.org/worg/doc.html search for: org-publish-project-alist. In
+that section you will find following passage:
+
+  `:publishing-function'
+
+    Function to publish file.  Each back-end may define its
+    own (i.e. `org-latex-publish-to-pdf',
+    `org-html-publish-to-html').  May be a list of functions, in
+    which case each function in the list is invoked in turn.
+
+Another property allows you to insert code that prepares
+a project for publishing.  For example, you could call GNU Make
+on a certain makefile, to ensure published files are built up to
+date.
+
+  `:preparation-function'
+
+    Function to be called before publishing this project.  This
+    may also be a list of functions.
+
+  `:completion-function'
+
+    Function to be called after publishing this project.  This
+    may also be a list of functions.
+
+You will find more info in the orgmode manual here:
+http://orgmode.org/manual/Configuration.html#Configuration
+and here:
+http://orgmode.org/manual/Sources-and-destinations.html#Sources-and-destinations
+and in further related parts linked-to from the above.
+
+* Status keywords
+
+# #+SEQ_TODO: active | completed
+
+S'il y a des choses en parallèle, alors il faut un workflow simple (TODO/DONE)
+avec plusieurs sous-arbres -- de plus, dans la réalité, la séquence prévue
+peut ne pas être respectée dans le même ordre.
+
+Exemple du Scorpios, avec les chèques, les clés, le contrat, etc.
+
+* Agenda
+
+To show up in the agenda, the TODO keyword is not necessary. It depends solely
+on the timestamp and you get reminders based on whether it's a regular
+timestamp, a SCHEDULED timestamp or a DEADLINE.
+
+- SCHEDULED ::
+     Start date
+
+- DEADLINE ::
+     Due date
+
+A given headline cannot have more than *one planning info line* (SCHEDULED,
+DEADLINE) and one CLOSED line attached to it. Even if it works (I didn't test),
+I wouldn't count on it: this is a bug.
+
+If there is one, the *property drawer* has to be inserted right below it.
+Otherwise, it needs to be right after the headline itself.
+
+Though, there is no limitation to the number of *plain timestamps* (i.e.,
+<2014-10-19 Sun> and [2013-09-22 Sun]) under a headline.
+
+Check what it returns with:
+
+- ~(org-entry-get (point) "SCHEDULED")~
+- ~(org-entry-get (point) "DEADLINE")~
+
+** Timestamps
+
+Timestamps repeater marks:
+
+- ~+~ ::
+     Cumulative
+
+- ~++~ ::
+     Catch-up
+
+- ~.+~ ::
+     Restart
+
+Habits need a minimum/maximum range (of the format ~<2012-09-13 Do .+7d/10d>~)
+for the consistency bar to be consistent.
+
+For example, a weekly report that must be filed during the following work week
+could be described with
+
+#+begin_src org
+,SCHED ULED: <2014-08-29 Fri +1w/12d>
+#+end_src
+
+** Timestamp ranges
+
+For ranges, you can try:
+
+#+begin_src org
+,<2020-12-05 Sat 11:00-13:00 +1w>.
+#+end_src
+
+** Key bindings
+
+- G ::
+     Toggle time-grid view
+
+- ~<~ ::
+     Filter on current category
+
+     Before creating the agenda, ~C-c a <~ narrows down the scope of the agenda
+     to the current buffer.
+
+- ~C-u <~ ::
+     Filter out the category of the current line (Use ~C-u <~ multiple times to
+     exclude entries from multiple categories)
+
+- ~^~ ::
+     Filter by top category
+
+- = ::
+     Filter by regexp (in just the headline, not in the body text)
+
+- C-u ~ ::
+     Filter out by regexp
+
+- | ::
+     Remove all filters
+
+*** New "~" agenda keybinding to filter by effort
+
+You can use "_" in agendas to filter by effort.  This used to be integrated to
+the tag filter, but filters interaction was then too complex.
+
+You can also use `org-agenda-effort-filter-preset' to set the filter to an
+initial value in your agenda custom commands.
+
+If you want to list only entries with a max effort of 20 minutes :
+
+M-x org-agenda t
+_ < 3    ;; corresponding to the 0:20 effort value
+
+Also note that I enhanced the prompt for `org-agenda-limit-entries' (bound to
+"~" in agenda buffers) which is perhaps not known enough.  So if you want to
+list only entries with a max effort of 20 minutes within agenda entries which
+sum up to three hours of work:
+
+M-x org-agenda t
+_ < 3    ;; corresponding to the 0:20 effort value
+~ E 180 RET
+
+** Customize agenda commands
+:LOGBOOK:
+CLOCK: [2011-03-11 Fri 15:50]--[2011-03-11 Fri 16:53] =>  1:03
+- State "TODO"       from "NEW"        [2011-03-14 Mon 10:19]
+:END:
+
+Different types of "agenda" views:
+- *agenda*
+- *TODO* list
+- match view, based on *tags*, properties and TODO states
+- text *search* view
+- *stuck* projects view
+- sparse *tree* views
+- *timeline* view
+- user-defined view
+
+*** "Block view" commands
+
+These commands are *global*, that is working on *all agenda files*.
+
+**** Agenda
+
+- ~agenda ""~ (~C-c a a~) :: *Agenda* for current week or day.
+
+The advantage of the ~agenda~ view, over all other ~todo~ views, is that
+~DEADLINE~'d entries have *custom colors* (colored background, in my config).
+
+***** Custom agenda with tags filtering
+
+You can use ~org-agenda-filter-apply~. In addition, I found it useful to hide
+tags in the agenda for current day or week. As the result you have something
+like that.
+
+#+begin_src emacs-lisp
+(setq org-agenda-custom-commands
+      `(("o" "tasks with tag1"
+         ((org-agenda-list) ;; <<< OTHER FORM...
+          (org-agenda-filter-apply ,(list "+tag1")))
+         ((org-agenda-remove-tags t)))
+        ))
+#+end_src
+
+You show tasks with ~tag1~ using ~Ctrl-a-o~.
+
+**** Todo
+
+- ~alltodo ""~ (~C-c a t~) ::
+     *List* of all *TODO entries*.
+
+- ~todo "keywords"~ (~C-c a T~) ::
+     *List* of all entries matching some specific *TODO keywords*.
+
+Those views can interactively be updated via ~N r~ to sort out lists per TODO
+type.
+
+**** Tags
+
+- ~tags "criterion"~ (~C-c a m~) ::
+     *List* of *headlines* matching some *tags, properties or TODO states*.
+     Interactive query if ~criterion~ is empty.
+
+- ~tags-todo "criterion"~ (~C-c a M~) ::
+     *List* of /active/ *TODO entries* (only) matching some *tags, properties or TODO
+     states*. Interactive query if ~criterion~ is empty?
+
+     Use ~TODO={TODO\|STRT}~ for testing TODO states.
+
+     Use -DEADLINE={.+} (regexp that matches anything longer than the empty
+     string) instead of +DEADLINE="".
+
+Those views can interactively be updated via ~C-u r~ to update the match
+expression.
+
+***** Syntax of criterion
+
+: +work-boss+PRIORITY="A"+Coffee="unlimited"+Effort<2+With={Sarah\|Denny}
+
+If the comparison value is a *plain number*, a *numerical* comparison is done, and
+the allowed operators are ~<~, ~=~, ~>~, ~<=~, ~>=~, and ~<>~.
+
+If the comparison value is *enclosed in double quotes*, a *string* comparison is
+done, and the same operators are allowed.
+
+If the comparison value is *enclosed in curly braces*, a *regexp* match is
+performed, with ~=~ meaning that the regexp matches the property value, and ~<>~
+meaning that it does not match.
+
+So the search string in the example finds entries tagged ~:work:~ but not
+~:boss:~, which also have a priority value ~A~, a ~:Coffee:~ property with the value
+~unlimited~, an ~Effort~ property that is numerically smaller than 2, and a ~:With:~
+property that is matched by the regular expression ~Sarah\|Denny~.
+
+See http://mmmyddd.freeshell.net/wiki/emacs/org-mode.html
+
+**** Search
+
+- ~search "string"~ (~C-c a s~) ::
+     *Search words or regexps*.
+
+*************** How to programmatically call "C-u search" (that is, C-c a S) to list only uncompleted TODO entries?
+
+Those views can interactively be updated via ~[~, ~]~, ~{~, ~}~ and ~C-u r~ to modify
+the match string.
+
+**** Stuck
+
+- ~stuck ""~ (~C-c a #~) ::
+     *List* of *stuck projects*.
+
+*** "Sparse tree" commands
+
+These commands work on the *current buffer*, and show compact trees.
+
+- ~todo-tree "keywords"~ (~C-c / T~) ::
+     Search in *current buffer* for entries matching some specific *TODO keywords*,
+     with results displayed as a *sparse tree*. No TODO entries if ~keywords~ is
+     empty.
+
+- ~tags-tree "criterion"~ (~C-c / m~) ::
+     Search in *current buffer* for headlines matching some *tags (or properties
+     or TODO states?)*, with results displayed as a *sparse tree*. All headlines
+     if ~criterion~ is empty.
+
+- ~occur-tree "regexp"~ (~C-c / /~) ::
+     Search in *current buffer* for entries containing some *string (or regexp?)*,
+     with results displayed as a *sparse tree*. ~regexp~ may not be empty.
+
+*** Timeline command
+
+- ~C-c a L~ ::
+     Show a *time-sorted view* of the entries in the *current buffer*.
+
+*** User-defined function
+
+*** Custom commands
+
+#+begin_src emacs-lisp
+  ;; hide Scheduled Items
+  ("&" "Timeline"
+   agenda ""
+   ((org-agenda-span 'day)
+    (org-agenda-show-log t)
+    (org-agenda-entry-types '(:timestamp :sexp :deadline))))
+#+end_src
+
+or
+
+#+begin_src emacs-lisp
+  ;; hide Scheduled Items
+  ("&" "Timeline"
+   ((agenda ""))
+   ((org-agenda-span 'day)
+    (org-agenda-show-log t)
+    (org-agenda-entry-types '(:timestamp :sexp :deadline))))
+#+end_src
+
+Generically:
+
+#+begin_src emacs-lisp
+  ;; hide Scheduled Items
+  ("&" "Timeline"
+   ((agenda "" ((org-agenda-span 'day)))
+    (tags-todo "+PRIORITY=\"A\""))
+   ((org-agenda-show-log t)
+    (org-agenda-entry-types '(:timestamp :sexp :deadline))))
+#+end_src
+
+*** Option settings
+
+- Source for agenda files
+- Sorting strategy
+- Display options
+
+#+begin_src emacs-lisp
+(occur-tree "\\<FIXME\\>")
+(org-agenda-archives-mode t)
+(org-agenda-block-separator "---------------\n")
+(org-agenda-clockreport-mode t)  --- MUST -->  (org-agenda-start-with-clockreport-mode t)
+(org-agenda-entry-types '(:deadline :scheduled :sexp :timestamp))
+(org-agenda-files (file-expand-wildcards "~/Projects/Transport/SNCB/admin/Timesheets/*.txt"))
+(org-agenda-format-date "%Y-%m-%d %a")
+(org-agenda-include-all-todo nil)
+(org-agenda-include-diary nil)
+(org-agenda-log-mode-items '(clock closed state))
+(org-agenda-overriding-columns-format "%65ITEM %DEADLINE(Due Date)")
+(org-agenda-overriding-header "Upcoming Events")
+(org-agenda-prefix-format "  -->  %t %T %s")
+(org-agenda-prefix-format " %-20:c [ ] " )
+(org-agenda-prefix-format " %i %-12:t ")
+(org-agenda-prefix-format "%-7e")
+(org-agenda-remove-tags t)
+(org-agenda-repeating-timestamp-show-all t)
+(org-agenda-scheduled-leaders '("" ""))
+(org-agenda-show-inherited-tags nil)
+(org-agenda-show-log 'clockcheck)  --- MUST -->  (org-agenda-start-with-log-mode 'clockcheck)
+(org-agenda-show-log t)  --- MUST -->  (org-agenda-start-with-log-mode t)
+(org-agenda-skip-function '(org-agenda-skip-entry-if 'scheduled))
+(org-agenda-skip-function '(org-agenda-skip-entry-if 'deadline 'scheduled 'timestamp 'regexp "\\* \\(DFRD\\|MAYB\\)"))
+(org-agenda-skip-function '(org-agenda-skip-entry-if 'notdeadline))
+(org-agenda-skip-function '(org-agenda-skip-entry-if 'notregexp "* PROJ"))
+(org-agenda-skip-function '(org-agenda-skip-entry-if 'notregexp "\\=.*\\[#A\\]"))
+(org-agenda-skip-function '(org-agenda-skip-entry-if 'regexp ":xyz:"))
+(org-agenda-skip-function '(org-agenda-skip-entry-if 'regexp "\\* \\(DFRD\\|MAYB\\)"))
+(org-agenda-skip-function '(org-agenda-skip-entry-if 'regexp "\\=.*\\[#C\\]"))
+(org-agenda-skip-function '(org-agenda-skip-entry-if 'regexp "habit"))
+(org-agenda-skip-function '(org-agenda-skip-entry-if 'todo 'done))
+(org-agenda-skip-scheduled-if-deadline-is-shown t)
+(org-agenda-sorting-strategy '(category-up priority-down todo-state-up alpha-up))
+(org-agenda-span 'day)
+(org-agenda-span 'week)
+(org-agenda-span 3)
+;; Nota bene: the reason why `org-agenda-start-day' should be a string is that you can use relative times like "+3d".
+(org-agenda-start-day "+1d")
+(org-agenda-start-day "2007-11-01")
+(org-agenda-start-on-weekday nil)
+(org-agenda-start-with-clockreport-mode nil)
+(org-agenda-tags-todo-honor-ignore-options t)
+(org-agenda-text-search-extra-files my/org-search-extra-files)
+(org-agenda-time-grid nil)
+(org-agenda-todo-ignore-deadlines nil)
+(org-agenda-todo-ignore-scheduled nil)
+(org-agenda-todo-ignore-with-date t)
+(org-agenda-todo-keyword-format "%-10s")
+(org-agenda-todo-keyword-format "[ ]")
+(org-agenda-use-time-grid t)
+(org-agenda-view-columns-initially t)
+(org-agenda-with-colors nil)
+(org-agenda-write-buffer-name "My Call list")
+(org-deadline-warning-days 0)
+(org-deadline-warning-days 3)
+(ps-landscape-mode t)
+(ps-number-of-columns 2)
+(tags "+client+fni")
+(tags "DEADLINE<=\"<+2w>\"|PRIORITY=\"A\"")
+(tags "LEVEL=2+goals")
+(tags "Owner=\"fni\"")
+(tags "TODO<>\"\"&TODO<>{DONE\\|CANX\\|NOTE\\|PROJ}")
+(tags "TODO=\"DFRD\"")
+(tags "errands&SCHEDULED<=\"<+1w>\"&TODO<>\"DONE\"&TODO<>\"CANX\"")
+(tags "proj-wait")
+(tags "refile|capture")
+(tags "work&TODO<>\"\"&TODO<>{DONE\\|CANX\\|NOTE\\|PROJ}")
+(tags-todo "+PRIORITY=\"A\"")
+(tags-todo "+work")
+(tags-todo "errands&TODO={TODO\\|STRT}")
+(tags-todo "thisweek")
+(todo "DONE|CANX")
+#+end_src
+
+**** Tips and tricks
+
+Setting ~org-agenda-entry-types~ to '(:timestamp :sexp) is faster than using an
+~org-agenda-skip-function~ here:
+
+#+begin_src emacs-lisp
+  (org-agenda-skip-function
+   '(org-agenda-skip-entry-if 'deadline 'scheduled))
+#+end_src
+
+See http://orgmode.org/manual/Special-properties.html for special properties.
+
+** Export of agenda views
+
+Imagine that a HTML export of the agenda (together with all content of
+org-files) could be used to have a readable HTML-agenda wich contains links to
+the corresponding information about tasks in the org-files (also displayed
+with HTML markup).
+
+Does such an export feature exist?
+
+Yes -- see `org-agenda-write' and `org-batch-store-agenda-views'.
+
+** How to archive in Org
+
+Add an ARCHIVE tag (or toggle it) to archive "inline".
+
+It's not opened anymore in Org, but stays contextually where it had to be.
+Good.
+
+Though, the headline is still exported. You don't want it at all?  Put it in
+the excluded tags!
+
+* Reporting
+
+** Notes on Dynamic Blocks
+
+You can create dynamic blocks yourself, by writing the function that will fill
+them: for example, ~org-dblock-write:myblock~.
+
+There are already 3 standard blocks defined (with their corresponding /writer
+function/):
+
+- ~columnview~ to write the *column view* table (~C-c C-x i~ to insert one)
+
+- ~propview~
+
+- ~clocktable~ to write the standard *clock table* (~C-c C-x C-r~ to insert one).
+  To control its format, use ~org-clock-clocktable-default-properties~.
+
+  Custom clock report table for Org mode:
+  https://blog.c11k.de/blog/2015/03/29/custom-clock-report-table-for-orgmode/
+
+#+begin_note
+The /clockreport-mode/ (~R~) in the agenda view is some sort of /overlay/ clocktable.
+You can format it via ~org-agenda-clockreport-parameter-plist~.
+
+and ~org-clock-file-time-cell-format~, and ~org-clock-total-time-cell-format~.
+#+end_note
+
+Key bindings:
+
+- ~C-c C-x C-u~ to *update the dynamic block at point* (with a prefix, *all dynamic
+  blocks* in the current file)
+
+*** Column view
+
+Speed command ~:~ to activate the column view.
+
+New special property ~CLOCKSUM_T~ to display today's clocked time.
+
+Parameters:
+- ~:id~
+- ~:hlines~
+- ~:vlines~
+- ~:maxlevel~
+- ~:skip-empty-rows~
+- ~:content~ "\n"
+- ~:hline~
+- ~:width~
+
+You can add formulas to the column view table and you may add plotting
+instructions in front of the table -- these will survive an update of the
+block. If there is a ~#+TBLFM:~ after the table, the table will actually be
+recalculated automatically after an update.
+
+See http://lists.gnu.org/archive/html/emacs-orgmode/2011-11/txtQvASmikwKZ.txt?
+
+See ~:formula %~ (for clock table view) which adds such a *sticky* formula before
+the ~#+END:~ line.
+
+#+TBLFM: $7='(org-clock-time% @2$3 $3..$6);%.1f
+
+*** Propview
+
+An alternative way to capture and process property values into a table is
+provided by Eric Schulte's ~org-collector.el~ which is a contributed package. It
+provides a general API to collect properties from entries in a certain scope,
+and arbitrary Lisp expressions to process these values before inserting them
+into a table or a dynamic block.
+
+(see http://article.gmane.org/gmane.emacs.orgmode/51234 about spreadsheet
+capabilities of Org)
+
+- ~:id tree~
+- ~:cols (ITEM prop1)~
+- ~:noquote t~
+- ~:indent t~ (patch from [2012-03-31 Sat])
+
+- ~:inherit~
+- ~:conds~
+- ~:match~
+- ~:scope~
+- ~:colnames~
+- ~:content~
+
+*** Clock table
+
+See http://lists.gnu.org/archive/html/emacs-orgmode/2011-03/msg01655.html for
+an extensively customized clock table.
+
+Clock entries to select:
+- ~:maxlevel~ 3 <<<
+- ~:scope~ (what about ~:scope nil~ and using ~narrow-region~?)
+- ~:block~ or ~:tstart~ / ~:tend~
+  Note that ~:tend~ is excluded!  Hence, ~:block 2014-09~ is equivalent to ~:tstart
+  "2014-09-01" :tend "2014-10-01"~.
+- ~:step~ to split the table into chunks
+- ~:fileskip0 t~ -- important to pass a parameter (otherwise, the following
+  option, such as tags, may be "eaten")
+- ~:tags~
+
+[[http://orgmode.org/manual/The-clock-table.html][Formatting of the table]]:
+- ~:emphasize~
+- :lang "en" :: sets up the *language* to be used for descriptive cells (don't
+     forget the double quotes!)
+- ~:link~ <<<
+- ~:narrow~ limits the *width of the headline* column *in the Org table*. If
+  followed by an exclamation mark (such as ~40!~), then the headline will
+  also be shortened *in export*.
+- ~:indent t~ *indents* each headline field *according to its level* (with ~\__~)
+- ~:tcolumns 10~ will lump times columns into one only for deep levels
+- ~:level t~ includes a *level number column*
+- ~:compact nil~
+- ~:timestamp~ includes a *timestamp column*
+- ~:properties~ includes a *properties column* (example: ~:properties ("CATEGORY")~)
+- ~:inherit-props~
+- ~:formula %~ includes a *percentage column*
+- ~:formatter~
+
+Other parameters:
+- ~:content~
+- ~:multifile~
+- ~:one-file-with-archives~
+- ~:wstart~ XXX
+
+**** Sort a column
+
+You can now use a ~:sort~ parameter in clocktable to *sort* a column.  For example:
+
+#+BEGIN: clocktable :maxlevel 2 :scope file :sort (2 . ?t)
+#+CAPTION: Clock summary at [2026-01-09 Fri 08:36]
+| Headline                      | Time |      |
+|-------------------------------+------+------|
+| Total time                    | 1:03 |      |
+|-------------------------------+------+------|
+| \_  Customize agenda commands |      | 1:03 |
+| Agenda                        | 1:03 |      |
+#+END:
+
+The (2 . ?t) means: "sort the second column by time."
+
+**** Adding your own column
+
+Assuming that I understood your problem correctly, I hacked together a quick
+solution. First, you should ensure that you create only one outline entry per
+day, if you are checking in and out multiple times. Define the following
+function that'll compute the overtime for a given day.
+
+#+begin_src emacs-lisp
+(defun compute-overtime (duration-string)
+  "Computes overtime duration string for the given time DURATION-STRING."
+  (let (minutes-in-a-workday
+        work-minutes
+        overtime-minutes)
+    (defconst minutes-in-a-workday 480)
+    (setq work-minutes (org-duration-string-to-minutes duration-string)
+          overtime-minutes (- work-minutes minutes-in-a-workday))
+    (if (< overtime-minutes 0) (setq overtime-minutes 0))
+    (org-minutes-to-hh:mm-string overtime-minutes)))
+#+end_src
+
+Then, use this in a clock table formula in the file ~whatnot~.
+
+#+begin_src org
+,#+BEGIN: clocktable :maxlevel 1 :emphasize nil :scope file :formula "$3='(compute-overtime $2)::@2$3=string(\"Overtime\")"
+,#+END: clocktable
+#+end_src
+
+Hit ~C-c C-c~ when you are on the clock table to regenerate it.
+
+You can get the total overtime by summing the overtimes using another formula.
+But, I haven't worked that out.
+
+** Show time effort estimates in the org-clock-report
+
+#+begin_src org
+,#+COLUMNS: %66ITEM(Task) %6CLOCKSUM(Time) %6Effort(Estim.){:}
+#+end_src
+
+** Range Estimates
+
+Use "est+". `org-columns--summary-estimate' calls `string-to-number' so "1d" is
+equivalent to "1" and "1d-2d" is equivalent to "1-2". Though the unit is simply
+ignored.
+
+* Capture
+
+As a meeting start, I start a capture, and C-u C-c C-c to jump to the diary file
+where I can take notes.
+
+- C-u C-u C-c c ::
+     Go to last captured item.
+
+While capturing a note, after finishing writeup, press ~C-u C-c C-w~ to refile
+under desired new headline.
+
+** From Emacs
+
+- C-0 C-c c ::
+     Insert *capture template* to current file *here*, at point
+     (~org-capture-insert-template-here~).
+
+     It's up to you to make sure that *here* is the right place. Nice feature!
+
+*** Templates
+
+You can use ~org-capture~ to automatically capture the timestamp, prompt you for
+the type of drink (you can define a completion table) and any other notes you
+want to add, and file it automatically.
+
+Type ~table-line~ inserts a new line in the first table at the target location.
+
+#+begin_src emacs-lisp
+("t" "Table" table-line (file+headline "~/README.org" "Static")
+  "|%U|%A|%? Entered on %U %i|" :prepend t)
+#+end_src
+
+** From Firefox
+
+#+begin_verse
+> AFAIK, no, you can't dynamically select your template.
+
+I'm not using org-protocol anymore but I certainly *do* remember that
+you can dynamically select a capture template.
+
+So maybe Alvar's issue needs some investigation.
+#+end_verse
+
+From [[http://mid.gmane.org/87li8ioom0.fsf%2540bzg.ath.cx][Email from Bastien: Re: problems with org-protocol]]
+
+* Refile
+
+- C-u C-u C-c C-w ::
+     Go to last refiled item
+
+- C-3 C-c C-w ::
+     Refile a subtree by copying it (so that it stays in the meeting's notes.)
+
+* Babel (= code block execution)
+
+#+name: table
+| Forem | Ordre |
+|-------+-------|
+| APABJ |     1 |
+| APADE |     2 |
+
+The following:
+
+  #+name: block
+  #+begin_src emacs-lisp :var data=table :hlines yes
+  ;; some code
+  #+end_src
+
+  #+begin_src emacs-lisp :tangle results.sql
+  <<block()>>
+  #+end_src
+
+can be replaced by:
+
+  #+begin_src emacs-lisp :var data=table :hlines yes :file results.sql
+  ;; some code
+  #+end_src
+
+Advantages:
+
+- no need to name the code block
+
+- adding/removing ~:file~ allows to get the results in the buffer, or in an
+  external file; that's easy to check the results...
+
+** Shell (Zsh vs Ash)
+
+After reading
+http://orgmode.org/cgit.cgi/org-mode.git/tree/lisp/ob-shell.el#n57, I found
+I can simply specify the shell name in the block.
+
+* Constants
+
+#+CONSTANTS: foo=42
+
+Constants are for tables only. You can use a macro instead:
+
+#+MACRO: foo 42
+
+The value of foo is {{{foo}}}.
+
+* Org in comments of programming code?
+
+* FAQ
+
+** How to avoid Org code between src to be interpreted?
+
+just TAB in it, and a comma will be added as prefix.
+
+** How to go to the next match of a sparse tree search?
+
+M-x next-error.
+
+* Credits
+
+I drew inspiration from these individuals: [...]. Their work spurred me to
+create my own. I "stand on the shoulders of giants," so to speak.
+
+* Debugging
+
+Just restarting Emacs will still use the compiled files.
+
+To get a much more informative *backtrace*, try the *uncompiled* =.el= files: just do
+~C-u C-c C-x !~ (~C-u M-x org-reload~) to reload Org uncompiled (the C-u prefix
+loads the =*.el= files instead of =*.elc=) and then get that backtrace.
+
+* Submit a patch
+
+** Quick patch
+
+1. Edit
+2. C-x v =
+3. copy the buffer string and send it to the list
+
+** More elaborated patch
+
+1. Create a dedicated branch for your patch(es)
+
+   #+begin_src shell
+   git checkout -b <topic-branch> master
+   #+end_src
+
+2. Make changes specific to the topic
+
+3. Commit on this branch
+
+   #+begin_src shell
+   git commit -a -m "Your message"
+   #+end_src
+
+4. Git format-patch master
+
+   It is easier for the maintainers to deal with your patches if you produce
+   them with
+
+   #+begin_src shell
+   git format-patch origin/master
+   #+end_src
+
+   if your patch is based on master and developed in a feature branch that
+   has no unrelated commits.  That branch should be rebased to current
+   master before submission.
+
+       or
+
+       #+begin_src shell
+       git format-patch HEAD~n
+       #+end_src
+
+       where n is the number of commits your patch comprises.
+
+5. Send the patch to the mailing list
+
+   - No need to add the subject line (such as "Allow customization of date and
+     time format") _inside_ the message; it will be used as summary line of the
+     commit.
+
+   - Insert ChangeLog entry (~C-x 4 a~ in the modified places) just above the
+     "---".
+
+     Sentences must begin with a *capital*, and end with a *dot*.
+
+     If there are several sentences, put *two spaces* between each sentence.
+
+     *Variables and functions names* are *quoted* like `this' (backquote and
+     single quote).
+
+     *Avoid the passive form*: i.e., use "change" instead of "changed".
+
+         You need to tell what functions or variables are modified.
+
+         Simply open the diff in Emacs, use `n' to navigate to the
+         next difference, then hit `C-x 4 a' to create a changelog
+         entry, Emacs change-log-mode will handle the formatting
+         correctly.
+
+     *No space nor tabulation* in front of the leading ~*~.
+
+     No commas outside parentheses.
+
+     #+begin_src org
+     ,* lisp/ob-core.el (org-babel-if-in-src-block): New macro.
+     (org-babel-execute-src-block-maybe)
+     (org-babel-expand-src-block-maybe)
+     (org-babel-load-in-session-maybe, org-babel-pop-to-session-maybe):
+     Use it.
+     #+end_src
+
+     See that the Emacs usage is to merge functions with the same message and
+     separate them by a comma.
+
+   - Add TINYCHANGE if less than 20 (trivial, non-repetitive) lines; otherwise,
+     you need to assign copyright to the FSF -- and, if you signed the FSF
+     papers, you don't need anymore to add TINYCHANGE, whichever the length of
+     the change.
+
+     No new line after.
+
+See http://www.kernel.org/pub/software/scm/git/docs/git-format-patch.html
+
+"git send-email" might also be useful:
+http://www.kernel.org/pub/software/scm/git/docs/git-send-email.html
+
+6. When the patch hits mainline (or it is irrevocably rejected), get rid of
+   the branch:
+
+   #+begin_src shell
+   git branch -D topic-branch
+   #+end_src
+
+** Apply a (failed) patch
+
+Use ~git am --reject < changes.patch~, because it offers alternative to "conflict
+marks" (found in =.rej= files).
+
+http://stackoverflow.com/questions/25846189/git-am-error-patch-does-not-apply
+
+** Example
+
+*** From Worg
+
+For reference, this link describes commit messages:
+http://orgmode.org/worg/org-contribute.html#unnumbered-10.
+
+*** Another one
+
+#+begin_src diff
+From db344fd8a05b11174508e2de864f2fb788ea0f29 Mon Sep 17 00:00:00 2001
+From: Fabrice Niessen <fniessen-TA4HMoP+1wHrZ44/DZwexQ@public.gmane.org>
+Date: Wed, 19 Sep 2012 12:10:20 +0200
+Subject: [PATCH] Don't force the <style> tag to be present in
+ `org-agenda-export-html-style'
+
+,* org-agenda.el (org-agenda-write-buffer-name): Remove the
+test for the presence of <style> tag.
+
+TINYCHANGE
+---
+ lisp/org-agenda.el |    6 ++----
+ 1 files changed, 2 insertions(+), 4 deletions(-)
+ mode change 100644 => 100755 lisp/org-agenda.el
+
+diff --git a/lisp/org-agenda.el b/lisp/org-agenda.el
+old mode 100644
+new mode 100755
+index 4b8cace..b0f031c
+--- a/lisp/org-agenda.el
++++ b/lisp/org-agenda.el
+@@ -224,8 +224,7 @@ or, if you want to keep the style in a file,
+    <link rel=\"stylesheet\" type=\"text/css\" href=\"mystyles.css\">
+
+ As the value of this option simply gets inserted into the HTML <head> header,
+-you can \"misuse\" it to also add other text to the header.  However,
+-<style>...</style> is required, if not present the variable will be ignored."
++you can \"misuse\" it to also add other text to the header."
+   :group 'org-agenda-export
+   :group 'org-export-html
+   :type 'string)
+@@ -3058,8 +3057,7 @@ If AGENDA-BUFFER-NAME, use this as the buffer name for the agenda to write."
+ 	      ((string-match "\\.html?\\'" file)
+ 	       (require 'htmlize)
+ 	       (set-buffer (htmlize-buffer (current-buffer)))
+-	       (when (and org-agenda-export-html-style
+-			  (string-match "<style>" org-agenda-export-html-style))
++	       (when org-agenda-export-html-style
+ 		 ;; replace <style> section with org-agenda-export-html-style
+ 		 (goto-char (point-min))
+ 		 (kill-region (- (search-forward "<style") 6)
+--
+1.7.9
+#+end_src
+
+* From old to new exporter
+
+See http://orgmode.org/worg/org-8.0.html
+
+- Remove ~@~ markups (used for ~\alert~, now used by ~*~ markup)
+
+- Replace the following constructs by their new equivalent
+
+  |      | Old exporter                                           | New exporter                                    |
+  |------+--------------------------------------------------------+-------------------------------------------------|
+  |      | #+SETUPFILE: file.org                                  | #+SETUPFILE: "file.org"                         |
+  |      | #+INCLUDE: file.org                                    | #+INCLUDE: "file.org"                           |
+  |      | #+STYLE: ...                                           | #+HTML_HEAD: ...                                |
+  |      |                                                        |                                                 |
+  | head | #+BEAMER_HEADER_EXTRA: \usetheme{mc}                   | #+BEAMER_THEME: mc                              |
+  | head | #+BEAMER_HEADER_EXTRA: \logo{\includegraphics{client}} | #+LATEX_HEADER: \logo{\includegraphics{client}} |
+  |      |                                                        | #+LATEX_HEADER: \input{...}                     |
+  | frm  | :BEAMER_envargs: [shrink=30]                           | :BEAMER_opt: shrink=30                          |
+  | img  | #+ATTR_LATEX: width=1.1cm                              | #+ATTR_LATEX: :width 1.1cm                      |
+  | img  | #+ATTR_LATEX: width=0.5\linewidth                      | #+ATTR_LATEX: :width 0.5\linewidth              |
+  | tab  | #+ATTR_LATEX: align=lrrrr                              | #+ATTR_LATEX: :align lrrrr                      |
+
+  NEW: You should now use
+  #+ATTR_LATEX: :width 0.5\linewidth
+  instead of the version :options "width=0.5\\linewidth" (double slash!).
+
+  This changes makes LaTeX image width consistent with LaTeX tables and HTML
+  images, both of which use a :width argument. (It also allows the support of
+  more types of images in LaTeX).
+
+  AFAIK, :options is specific to latex back-end. Common attributes are set the
+  usual way, i.e. with ":attribute value" syntax. Though it's impossible to
+  recognize them all. So :options is handy to add raw arguments.
+
+- For multi-columns frames, remove:
+  + the ~BEAMER_env: ignoreheading~ property
+  + the associated ~B_ignoreheading~ tag (optional)
+  + the headline dummy title (optional)
+
+  IOW, just keep the ~BEAMER_col~ property and its optional ~BMCOL~ tag.
+
+- For notes, ensure they have the ~:BEAMER_env: note~ property
+
+- For publishing:
+
+  |         | Old exporter            | New exporter             |
+  |---------+-------------------------+--------------------------|
+  | project | org-publish-org-to-html | org-html-publish-to-html |
+  | files   | #+INCLUDE: file.org     | #+INCLUDE: "file.org"    |
+
+** Beamer slides Dunkerque 2012 from Org 7 to Org 8
+
+Problems with:
+- textpos
+- title \\ subtitle
+- multicol
+
+* From Org 8 to Org 9
+
+: #+begin_export html ... #+end_export
+
+instead of
+
+: #+begin_html ... #+end_html
+
+* MobileOrg                                                            :FLAGGED:
+
+#+begin_src emacs-lisp
+(setq org-mobile-directory ...)
+(setq org-mobile-files ) ;; optional
+#+end_src
+
+M-x org-mobile-push créée un fichier index.org
+
+!! DropBox path to index.org
+= chemin relatif sous DropBox
+
+login DropBox
+
+autoriser l'application à se connecter à DropBox
+
+#+begin_example
+You've connected a new app, 'MobileOrg Android', to your Dropbox. Awesome!
+
+You can check on this and any other apps you've added by visiting your account page:
+https://www.dropbox.com/l/8QoezS5dOoWvNhXAOGPh662
+#+end_example
+
+* Misc
+
+** DONE Permission d'utiliser une photo (from Bastien)                    :mail:
+SCHEDULED: <2011-08-29 Mon>
+:LOGBOOK:
+- State "DONE"       from "TODO"       [2011-08-29 Mon 14:23]
+:END:
+[2011-08-28 Sun 10:28]
+
+#+begin_verse
+j'ai fait une présentation d'Org hier au GNU hackers meeting:
+  http://www.gnu.org/ghm/2011/paris/
+
+Voici la présentation en pièce jointe, ainsi que la source.
+
+Comme tu vois, je me suis permis d'utiliser la jolie photo de
+ta fille -- nous étions en petit comité, et je n'ai pas indiqué
+de nom.  Avant de publier le fichier en ligne, je voulais te
+demander la permission -- si tu y vois le moindre inconvénient,
+je retire la photo sans problème !
+#+end_verse
+
+From [[gnus:nnimap%2Bmc:INBOX#87sjomos88.fsf_-_@gnu.org][Email from Bastien: **: Permission d'utiliser une ]]
